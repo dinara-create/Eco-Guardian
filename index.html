@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>🌍 ECO-GUARDIAN · Spell & Connect</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(145deg, #1d7a6b, #0e5f52);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            transition: background 0.3s;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+        
+        .app {
+            width: 100%;
+            background: rgba(255,250,230,0.2);
+            backdrop-filter: blur(4px);
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.6);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        
+        @media (max-width: 480px) {
+            .app.device-mobile { max-width: 400px; max-height: 750px; height: 98vh; }
+            .app.device-mobile .key { font-size: 1.2rem; min-width: 28px; height: 38px; }
+            .app.device-mobile .slot { width: 38px; height: 42px; font-size: 1.8rem; }
+            .app.device-mobile .nav-btn { font-size: 0.9rem; padding: 6px 0; }
+            .app.device-mobile .connect-all-btn { font-size: 1.2rem; padding: 8px 15px; }
+        }
+        
+        @media (min-width: 481px) and (max-width: 768px) {
+            .app.device-tablet { max-width: 700px; max-height: 900px; height: 95vh; }
+            .app.device-tablet .key { font-size: 1.5rem; min-width: 40px; height: 50px; }
+            .app.device-tablet .slot { width: 50px; height: 55px; font-size: 2.2rem; }
+        }
+        
+        @media (min-width: 769px) {
+            .app.device-laptop { max-width: 1000px; max-height: 800px; height: 95vh; }
+            .app.device-laptop .key { font-size: 1.8rem; min-width: 50px; height: 60px; }
+            .app.device-laptop .slot { width: 60px; height: 65px; font-size: 2.8rem; }
+        }
+        
+        .settings-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f0e4c0;
+            border: 3px solid #9e834b;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #6b4f31;
+            z-index: 100;
+        }
+        .settings-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #6b4f31; }
+        
+        .settings-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .settings-modal.active { display: flex; }
+        .settings-content {
+            background: #fef7e0;
+            border-radius: 30px;
+            padding: 25px;
+            max-width: 400px;
+            width: 90%;
+            border: 5px solid #3498db;
+            box-shadow: 0 10px 0 #1f618d;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+        .settings-content h2 { font-size: 2rem; color: #1b4e2b; margin-bottom: 15px; text-align: center; }
+        
+        .color-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .color-option:hover { border-color: #3498db; }
+        .color-preview { width: 30px; height: 30px; border-radius: 15px; margin-right: 10px; border: 2px solid #333; }
+        .color-option span { font-size: 1.2rem; }
+        
+        .feedback-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4fd;
+            border-radius: 20px;
+        }
+        .feedback-section h3 { font-size: 1.4rem; margin-bottom: 10px; color: #1b4f72; }
+        .feedback-type { display: flex; gap: 5px; margin-bottom: 10px; flex-wrap: wrap; }
+        .feedback-type-btn {
+            background: #e0e0e0;
+            border: 2px solid #909090;
+            font-size: 1rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+        .feedback-type-btn.selected { background: #fad275; border-color: #c69c3c; }
+        #feedbackEmail, #feedbackText {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 20px;
+            border: 2px solid #3498db;
+            margin-bottom: 10px;
+        }
+        #feedbackText { height: 80px; }
+        .feedback-submit {
+            background: #2ecc71;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #1b6b3b;
+        }
+        .feedback-submit:active { transform: translateY(3px); box-shadow: 0 1px 0 #1b6b3b; }
+        
+        .close-btn {
+            background: #e67e22;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 4px 0 #b45f1b;
+        }
+        .close-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b45f1b; }
+        
+        .front-page {
+            background: linear-gradient(145deg, #2a7a6b, #1a5f52);
+            border-radius: 25px;
+            padding: 20px 15px;
+            text-align: center;
+            color: white;
+            border: 4px solid #f1c40f;
+            box-shadow: 0 8px 0 #b38f00;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+        }
+        
+        .title-section { margin-bottom: 10px; }
+        .front-page h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 3px 3px 0 #1b4e2b;
+            color: #fff2b5;
+            letter-spacing: 1px;
+        }
+        .front-page h2 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            opacity: 0.95;
+            font-weight: 600;
+            color: white;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+        
+        .advocacy-box {
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid white;
+        }
+        .advocacy-box p {
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            color: white;
+        }
+        .advocacy-box strong { color: #f1c40f; }
+        
+        .highlight-quote {
+            background: rgba(46, 204, 113, 0.3);
+            border-left: 5px solid #2ecc71;
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin: 8px 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: left;
+        }
+        
+        .device-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+        .device-option {
+            background: rgba(255,255,255,0.2);
+            border: 3px solid white;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+            max-width: 120px;
+            color: white;
+            font-weight: 600;
+        }
+        .device-option:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
+        .device-option.selected { background: #f1c40f; color: #1b4e2b; border-color: #b38f00; font-weight: bold; }
+        
+        .play-big-btn {
+            background: #f1c40f;
+            border: 4px solid #b38f00;
+            font-size: 2rem;
+            padding: 12px 25px;
+            border-radius: 50px;
+            box-shadow: 0 6px 0 #8b6f00;
+            color: #1b4e2b;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-block;
+            margin: 10px 0 5px;
+            width: fit-content;
+            align-self: center;
+        }
+        .play-big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #8b6f00; }
+        
+        .nav-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            justify-content: center;
+        }
+        .nav-btn {
+            background: #e6d5b8;
+            border: 3px solid #9e834b;
+            font-weight: 800;
+            border-radius: 30px;
+            box-shadow: 0 4px 0 #6b4f31;
+            cursor: pointer;
+            color: #1e2d3c;
+            text-align: center;
+            padding: 8px 0;
+            flex: 1;
+            max-width: 120px;
+        }
+        .nav-btn.active { background: #fad275; border-color: #c69c3c; box-shadow: 0 4px 0 #976f28; }
+        .nav-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #6b4f31; }
+        
+        .panel {
+            background: #fef7e0;
+            border-radius: 25px;
+            padding: 15px;
+            box-shadow: 0 5px 0 #7b623c;
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+        }
+        .panel.active-panel { display: block; }
+        
+        .home-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff2b5;
+            text-shadow: 2px 2px 0 #4f3b1a;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .difficulty-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .diff-card {
+            background: #c8e0b0;
+            border: 3px solid #5b8c4c;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #3b6b3b;
+            padding: 15px;
+        }
+        .diff-card.selected { border: 3px solid #f39c12; transform: scale(1.02); }
+        .diff-card h3 { font-size: 1.5rem; color: #1b4e2b; }
+        .diff-card p { font-size: 1rem; }
+        
+        .connect-all-section {
+            margin: 20px 0 10px;
+            text-align: center;
+            border-top: 2px dashed #f1c40f;
+            padding-top: 15px;
+        }
+        .connect-all-btn {
+            background: #f39c12;
+            border: 4px solid #b45f1b;
+            border-radius: 50px;
+            box-shadow: 0 6px 0 #9c4a1a;
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 1.8rem;
+            padding: 15px 25px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        .connect-all-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #9c4a1a; }
+        .connect-all-desc {
+            font-size: 1rem;
+            color: #1b4e2b;
+            background: rgba(255,255,255,0.5);
+            padding: 5px 15px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        
+        .play-btn {
+            background: #6bb39b;
+            border: 3px solid #2f7459;
+            border-radius: 30px;
+            box-shadow: 0 4px 0 #1d4a38;
+            color: white;
+            font-weight: 800;
+            width: fit-content;
+            margin: 15px auto;
+            cursor: pointer;
+            text-align: center;
+            font-size: 1.4rem;
+            padding: 10px 30px;
+        }
+        .play-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1d4a38; }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #2b5e4b;
+            padding: 8px 15px;
+            border-radius: 25px;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        .question-box {
+            background: #c7e0b0;
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 3px solid #6b8e4c;
+        }
+        .question-text {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .blank-line {
+            display: inline-block;
+            min-width: 80px;
+            background: #2c5e4c;
+            height: 2rem;
+            border-radius: 10px;
+            margin: 0 3px;
+        }
+        .slots-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin: 10px 0;
+        }
+        .slot {
+            background: #f4e2c1;
+            border-radius: 10px;
+            border: 3px solid #af7b3a;
+            box-shadow: inset 0 -3px 0 #7b5627, 0 3px 0 #4d3a1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .slot.filled { background: #c8e0b0; border-color: #5e9732; color: #1d4e1d; }
+        
+        .strike-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 5px 0;
+            font-size: 1.5rem;
+        }
+        .strike {
+            color: #000000;
+            opacity: 0.5;
+            transition: all 0.2s;
+        }
+        .strike.active {
+            color: #ff0000;
+            opacity: 1;
+            text-shadow: 0 0 5px #ff0000;
+        }
+        
+        .keyboard {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 10px 0;
+            background: #b8a67c;
+            border-radius: 20px;
+            padding: 10px;
+            border: 3px solid #6b5a3a;
+        }
+        .keyboard-row { display: flex; justify-content: center; gap: 4px; }
+        .key {
+            background: #fcf5e6;
+            border-radius: 8px;
+            border: 2px solid #765d3c;
+            box-shadow: 0 3px 0 #4f3d25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            flex: 1;
+            padding: 0 2px;
+        }
+        .key.special { background: #fcd07e; flex: 1.5; }
+        .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #4f3d25; }
+        .key.disabled { opacity: 0.3; pointer-events: none; }
+        
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            justify-content: center;
+        }
+        .action-btn {
+            background: #fcd07e;
+            border: 3px solid #9e712e;
+            border-radius: 25px;
+            box-shadow: 0 4px 0 #61481c;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 8px 15px;
+            flex: 1;
+            text-align: center;
+        }
+        .action-btn.special { background: #3498db; border-color: #1f618d; color: white; }
+        .action-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #61481c; }
+        .action-btn:disabled { opacity: 0.5; pointer-events: none; }
+        
+        .hint-section {
+            margin: 5px 0;
+            text-align: center;
+        }
+        .hint-btn {
+            background: #f39c12;
+            border: 3px solid #b45f1b;
+            border-radius: 25px;
+            box-shadow: 0 4px 0 #9c4a1a;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 6px 20px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .hint-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #9c4a1a; }
+        .hint-btn.disabled { opacity: 0.3; pointer-events: none; }
+        .hint-text {
+            background: #1b4e3a;
+            color: #f0f0b0;
+            padding: 8px;
+            border-radius: 15px;
+            margin-top: 5px;
+            font-size: 1rem;
+            min-height: 45px;
+        }
+        
+        .feedback {
+            background: #1b4e3a;
+            color: #f0f0b0;
+            padding: 8px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+        
+        .comment-section {
+            background: #e8f4fd;
+            border-radius: 20px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .comment-list {
+            max-height: 80px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 15px;
+            padding: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .comment-item {
+            background: #f0f0f0;
+            border-radius: 15px;
+            padding: 5px 10px;
+            margin-bottom: 5px;
+        }
+        .comment-input {
+            display: flex;
+            gap: 5px;
+        }
+        .comment-input input {
+            flex: 1;
+            border-radius: 20px;
+            border: 2px solid #3498db;
+            padding: 8px;
+            font-size: 0.9rem;
+        }
+        .comment-input button {
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        
+        .connection-phase {
+            background: #e0f0d8;
+            border-radius: 20px;
+            padding: 15px;
+            border: 3px solid #5b8c4c;
+            height: 100%;
+            overflow-y: auto;
+        }
+        .example-box {
+            background: #f0e68c;
+            border: 3px solid #b8860b;
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        .collected-words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .collected-word-btn {
+            background: #5b9e6b;
+            border: 2px solid #2d6a4a;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 6px 12px;
+        }
+        .collected-word-btn.selected { background: #f0b06b; border-color: #b45f2a; }
+        .connection-preview {
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            margin: 10px 0;
+            border: 2px solid #5b8c4c;
+            font-weight: bold;
+            padding: 10px;
+            font-size: 1.1rem;
+            min-height: 50px;
+        }
+        
+        .connection-strike-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+            font-size: 1.4rem;
+        }
+        .connection-strike { 
+            color: #000000; 
+            opacity: 0.5;
+        }
+        .connection-strike.active { 
+            color: #ff0000; 
+            opacity: 1;
+            text-shadow: 0 0 5px #ff0000;
+        }
+        
+        .possible-answers {
+            background: #d4edda;
+            border: 3px solid #28a745;
+            border-radius: 15px;
+            padding: 10px;
+            margin: 10px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .possible-answers h3 { color: #155724; margin-bottom: 8px; }
+        .possible-combination {
+            background: white;
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-left: 5px solid #28a745;
+        }
+        
+        .discovery-card {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 4px solid #f1c40f;
+            box-shadow: 0 5px 0 #b38f00;
+        }
+        .discovery-title { color: #1b4e2b; margin-bottom: 10px; font-size: 1.3rem; }
+        .discovery-explanation {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid #3498db;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .discovery-link, .action-btn {
+            display: inline-block;
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+            margin: 5px;
+            border: 2px solid;
+            padding: 8px 15px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        .discovery-link { background: #3498db; border-color: #1f618d; }
+        .action-btn { background: #2ecc71; border-color: #1e8449; }
+        
+        .action-buttons-section { margin-top: 15px; text-align: center; }
+        .action-buttons-title { font-size: 1.2rem; color: #1b4e2b; margin-bottom: 8px; }
+    </style>
+</head>
+<body id="mainBody">
+<div class="app" id="appContainer">
+    <div class="settings-btn" onclick="openSettings()">⚙️</div>
+    
+    <div id="settingsModal" class="settings-modal">
+        <div class="settings-content">
+            <h2>🎨 CUSTOMIZE</h2>
+            
+            <div class="color-option" onclick="changeColor('green')"><div class="color-preview" style="background: #1d7a6b;"></div><span>🌿 Forest Green</span></div>
+            <div class="color-option" onclick="changeColor('blue')"><div class="color-preview" style="background: #1a5f8b;"></div><span>💙 Ocean Blue</span></div>
+            <div class="color-option" onclick="changeColor('purple')"><div class="color-preview" style="background: #6b4e7a;"></div><span>💜 Sunset Purple</span></div>
+            <div class="color-option" onclick="changeColor('orange')"><div class="color-preview" style="background: #b86b2c;"></div><span>🧡 Desert Orange</span></div>
+            <div class="color-option" onclick="changeColor('teal')"><div class="color-preview" style="background: #008080;"></div><span>🐚 Teal Wave</span></div>
+            <div class="color-option" onclick="changeColor('coral')"><div class="color-preview" style="background: #ff7f50;"></div><span>🪸 Coral Reef</span></div>
+            <div class="color-option" onclick="changeColor('lavender')"><div class="color-preview" style="background: #967bb6;"></div><span>🌸 Lavender Field</span></div>
+            <div class="color-option" onclick="changeColor('sage')"><div class="color-preview" style="background: #9caf88;"></div><span>🌾 Sage Meadow</span></div>
+            
+            <div class="feedback-section">
+                <h3>📢 SEND FEEDBACK</h3>
+                <div class="feedback-type">
+                    <div class="feedback-type-btn selected" onclick="setFeedbackType('question')">❓ Question</div>
+                    <div class="feedback-type-btn" onclick="setFeedbackType('suggestion')">💡 Suggestion</div>
+                    <div class="feedback-type-btn" onclick="setFeedbackType('bug')">🐛 Bug</div>
+                </div>
+                <input type="email" id="feedbackEmail" placeholder="Your email address">
+                <textarea id="feedbackText" placeholder="Type your message here..."></textarea>
+                <button class="feedback-submit" onclick="submitFeedback()">📨 SEND FEEDBACK</button>
+                <p style="font-size:0.8rem; margin-top:5px; color:#666;">Messages sent to dinaradevelos@gmail.com</p>
+            </div>
+            
+            <button class="close-btn" onclick="closeSettings()">✖ CLOSE</button>
+        </div>
+    </div>
+
+    <div class="nav-bar" id="navBar" style="display:none;">
+        <div class="nav-btn" onclick="showPanel('home')">🏠 HOME</div>
+        <div class="nav-btn" onclick="showPanel('game')">🎮 SPELL</div>
+        <div class="nav-btn" onclick="showPanel('connect')">🔗 CONNECT</div>
+    </div>
+
+    <!-- FRONT PAGE -->
+    <div id="frontPage" class="front-page">
+        <div class="title-section">
+            <h1>🌍 ECO-GUARDIAN</h1>
+            <h2>Learn · Connect · Take Action</h2>
+        </div>
+        
+        <div class="advocacy-box">
+            <p><strong>🌱 Our Mission:</strong> We believe that understanding environmental words is the first step to protecting our planet.</p>
+            <p><strong>🔤 How It Works:</strong> Spell words about nature with the help of hints. Discover how they connect to bigger environmental concepts. Take real action through our partner organizations.</p>
+        </div>
+        
+        <div class="highlight-quote">
+            💚 <strong>Every word you learn is a step toward a greener future.</strong> The more you spell correctly, the more connections you unlock!
+        </div>
+        
+        <div style="margin: 10px 0;">
+            <p style="margin-bottom: 8px; font-weight: 600;">📱 What device are you using?</p>
+            <div class="device-selector">
+                <div class="device-option" onclick="setDevice('mobile')" id="deviceMobile">📱 Mobile</div>
+                <div class="device-option" onclick="setDevice('tablet')" id="deviceTablet">📟 Tablet</div>
+                <div class="device-option" onclick="setDevice('laptop')" id="deviceLaptop">💻 Laptop</div>
+            </div>
+        </div>
+        
+        <div class="play-big-btn" onclick="startFromFront()">▶ PLAY NOW</div>
+    </div>
+
+    <!-- HOME PANEL -->
+    <div id="homePanel" class="panel">
+        <div class="home-title">🌱 CHOOSE YOUR LEVEL</div>
+        <div class="difficulty-grid">
+            <div class="diff-card" onclick="selectDifficulty('easy')" id="diffEasy"><h3>🌿 AWARE</h3><p>5 words • many connections</p></div>
+            <div class="diff-card" onclick="selectDifficulty('normal')" id="diffNormal"><h3>🍃 GUARDIAN</h3><p>10 words • many connections</p></div>
+            <div class="diff-card" onclick="selectDifficulty('hard')" id="diffHard"><h3>🌲 PROTECTOR</h3><p>15 words • many connections</p></div>
+            <div class="diff-card" onclick="selectDifficulty('expert')" id="diffExpert"><h3>🌍 HERO</h3><p>20 words • many connections</p></div>
+        </div>
+        
+        <!-- CONNECT ALL BUTTON -->
+        <div class="connect-all-section">
+            <div class="connect-all-btn" onclick="startConnectAll()">🔗 CONNECT ALL 42 WORDS</div>
+            <div class="connect-all-desc">No spelling needed • All 179 connections • No strikes</div>
+        </div>
+        
+        <div class="play-btn" onclick="startGame()">▶ START MISSION</div>
+    </div>
+
+    <!-- GAME PANEL -->
+    <div id="gamePanel" class="panel">
+        <div class="progress-bar"><span id="roundDisplay">Round 1/5</span><span id="scoreDisplay">⭐ 0</span></div>
+        <div class="question-box"><div class="question-text" id="questionText">Loading...</div></div>
+        <div class="strike-row" id="strikeRow">
+            <span class="strike" id="strike1">❌</span>
+            <span class="strike" id="strike2">❌</span>
+            <span class="strike" id="strike3">❌</span>
+        </div>
+        <div id="slotContainer" class="slots-wrapper"></div>
+        <div class="keyboard">
+            <div class="keyboard-row" id="row1"></div>
+            <div class="keyboard-row" id="row2"></div>
+            <div class="keyboard-row" id="row3"></div>
+        </div>
+        <div class="action-row">
+            <button class="action-btn" id="checkBtn" onclick="checkAnswer()">✅ CHECK</button>
+            <button class="action-btn" id="nextWordBtn" onclick="nextWord()" disabled>⏩ NEXT</button>
+        </div>
+        <div class="hint-section">
+            <button class="hint-btn" id="hintBtn" onclick="useHint()">💡 HINT (<span id="hintCount">3</span> left)</button>
+            <div class="hint-text" id="hintDisplay"></div>
+        </div>
+        <div class="feedback" id="gameFeedback">🔤 Spell the word</div>
+        <div class="comment-section">
+            <div class="comment-list" id="commentList"></div>
+            <div class="comment-input">
+                <input type="text" id="commentInput" placeholder="Ask for help or share a tip...">
+                <button onclick="addComment()">Post</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONNECT PANEL -->
+    <div id="connectPanel" class="panel">
+        <div class="connection-phase"><div id="connectionContent">Complete spelling rounds first!</div></div>
+    </div>
+</div>
+
+<script>
+    // ==================== WORD BANK ====================
+    const wordBank = {
+        easy: [
+            { word: "TREE", question: "🌳 This living thing gives us oxygen, shade, and wood. It has a trunk and branches. What is it?" },
+            { word: "WATER", question: "💧 All living things need this clear liquid to survive. It falls as rain and fills rivers. What is it?" },
+            { word: "SUN", question: "☀️ This giant star gives us light and heat. It rises in the east and sets in the west. What is it?" },
+            { word: "AIR", question: "🌬️ This invisible mixture of gases surrounds Earth. We breathe it every moment. What is it?" },
+            { word: "FISH", question: "🐠 These animals live in water, have gills to breathe, and fins to swim. What are they?" },
+            { word: "BIRD", question: "🕊️ These animals have feathers, wings, and can fly. Many sing and build nests. What are they?" },
+            { word: "FLOWER", question: "🌸 This colorful part of a plant blooms and attracts bees. It often smells nice. What is it?" },
+            { word: "GRASS", question: "🌿 This green plant covers lawns and fields. It's soft underfoot and animals graze on it. What is it?" },
+            { word: "LEAF", question: "🍃 This flat, green part of a tree captures sunlight to make food. It changes color in fall. What is it?" },
+            { word: "SOIL", question: "🪴 This dark, rich earth is where plants grow their roots. Worms live in it. What is it?" }
+        ],
+        normal: [
+            { word: "OCEAN", question: "🌊 This vast body of salt water covers 71% of Earth. It's home to whales, dolphins, and coral. What is it?" },
+            { word: "FOREST", question: "🌲 This large area is covered with trees and is home to countless animals like deer and bears. What is it?" },
+            { word: "RECYCLE", question: "♻️ To convert waste into new materials instead of throwing it away. What is this action?" },
+            { word: "PLASTIC", question: "🧴 This synthetic material takes 500+ years to decompose. It's used for bottles and bags. What is it?" },
+            { word: "CARBON", question: "⚫ This chemical element is the building block of all life. It's in the air as CO2. What is it?" },
+            { word: "CLIMATE", question: "🌡️ This is the long-term weather patterns in a region over many years. What is it?" },
+            { word: "ENERGY", question: "⚡ This powers our homes, cars, and devices. It can come from sun, wind, or fossil fuels. What is it?" },
+            { word: "WASTE", question: "🗑️ Unwanted materials we throw away. It ends up in landfills or oceans. What is it?" },
+            { word: "POLLUTION", question: "🏭 Harmful substances released into air, water, or land that damage nature. What is it?" },
+            { word: "NATURE", question: "🌿 The natural world of plants, animals, landscapes, and natural phenomena. What is it?" }
+        ],
+        hard: [
+            { word: "ECOSYSTEM", question: "🦋 A community of living organisms interacting with their environment. Forests and coral reefs are examples. What is it?" },
+            { word: "SUSTAINABLE", question: "🌱 Using resources in a way that doesn't deplete them for future generations. What word describes this?" },
+            { word: "FOSSIL", question: "🦴 The preserved remains of ancient life found in rock. Dinosaurs left these behind. What are they?" },
+            { word: "EMISSION", question: "💨 Gases released into the atmosphere, especially from cars and factories. CO2 is one example. What are they?" },
+            { word: "ATMOSPHERE", question: "🌍 The layer of gases surrounding Earth that protects us and lets us breathe. What is it?" },
+            { word: "OXYGEN", question: "🫁 The gas we breathe to live. Trees produce it during photosynthesis. What is it?" },
+            { word: "HABITAT", question: "🏡 The natural home or environment of an animal, plant, or other organism. What is it?" },
+            { word: "CONSERVE", question: "💚 To protect something from harm, destruction, or overuse. What is this action?" },
+            { word: "COMPOST", question: "🌱 Decayed organic material used as a fertilizer for growing plants. What is it?" },
+            { word: "BIODIVERSITY", question: "🦋 The variety of plant and animal life in the world or in a particular habitat. What is it?" }
+        ],
+        expert: [
+            { word: "PHOTOSYNTHESIS", question: "🌿 The process where plants use sunlight, water, and CO2 to make food and release oxygen. What is it?" },
+            { word: "DECOMPOSITION", question: "🍂 The process of organic matter breaking down into simpler substances. What is it?" },
+            { word: "ENDANGERED", question: "🐼 A species at serious risk of becoming extinct. Pandas and tigers are examples. What word describes them?" },
+            { word: "DEFORESTATION", question: "🌲 The clearing of forests on a massive scale, often for farming or lumber. What is it?" },
+            { word: "MICROPLASTIC", question: "🔬 Tiny plastic particles smaller than 5mm that pollute oceans and even our bodies. What are they?" },
+            { word: "CARBON FOOTPRINT", question: "👣 The amount of carbon dioxide released into the atmosphere by a person's activities. What is it?" },
+            { word: "ZERO WASTE", question: "♻️ A philosophy that encourages the redesign of resource life cycles so that all products are reused. What is it?" },
+            { word: "UPCYCLE", question: "🔄 To reuse waste materials to create something of higher quality or value. What is this action?" },
+            { word: "MIGRATION", question: "🕊️ The seasonal movement of animals from one region to another. What is it?" },
+            { word: "GLACIER", question: "🏔️ A slowly moving mass or river of ice formed by the accumulation and compaction of snow. What is it?" },
+            { word: "GREENHOUSE", question: "🏭 A structure for growing plants, or gases that trap heat in the atmosphere. What is it?" },
+            { word: "RENEWABLE", question: "🌱 Energy sources that naturally replenish like sun and wind. What are they?" }
+        ]
+    };
+
+    // ALL WORDS COMBINED for Connect All mode
+    const allWords = [
+        "TREE", "WATER", "SUN", "AIR", "FISH", "BIRD", "FLOWER", "GRASS", "LEAF", "SOIL",
+        "OCEAN", "FOREST", "RECYCLE", "PLASTIC", "CARBON", "CLIMATE", "ENERGY", "WASTE", "POLLUTION", "NATURE",
+        "ECOSYSTEM", "SUSTAINABLE", "FOSSIL", "EMISSION", "ATMOSPHERE", "OXYGEN", "HABITAT", "CONSERVE", "COMPOST", "BIODIVERSITY",
+        "PHOTOSYNTHESIS", "DECOMPOSITION", "ENDANGERED", "DEFORESTATION", "MICROPLASTIC", "CARBON FOOTPRINT", "ZERO WASTE", "UPCYCLE", "MIGRATION", "GLACIER", "GREENHOUSE", "RENEWABLE"
+    ];
+
+    // ==================== HINTS DATABASE ====================
+    const hintDatabase = {
+        "TREE": ["🌳 It has a trunk and branches", "🍃 It loses its leaves in fall", "🪵 We use its wood for furniture"],
+        "WATER": ["💧 It's H2O", "🌊 It covers most of Earth", "🚰 We drink it every day"],
+        "SUN": ["☀️ It's a star", "🌅 It rises in the morning", "🔥 It's very hot"],
+        "AIR": ["🌬️ You can't see it but you feel it", "🫁 You breathe it", "🍃 Wind is moving it"],
+        "FISH": ["🐠 They live in water", "🫧 They have gills", "🎣 People catch them for food"],
+        "BIRD": ["🕊️ They have feathers", "🥚 They lay eggs", "🪹 They build nests"],
+        "FLOWER": ["🌸 It blooms in spring", "🐝 Bees love it", "🌻 Sunflower is one type"],
+        "GRASS": ["🌿 It's green and grows on lawns", "🐄 Cows eat it", "⛳ Found on golf courses"],
+        "LEAF": ["🍃 It's green and flat", "🌳 It grows on trees", "🍁 It changes color in fall"],
+        "SOIL": ["🪴 Plants grow in it", "🪱 Worms live in it", "🌱 It's dark and rich"],
+        "OCEAN": ["🌊 It's salt water", "🐋 Whales live here", "🏖️ It has beaches"],
+        "FOREST": ["🌲 Lots of trees", "🐻 Bears live here", "🦌 Deer live here"],
+        "RECYCLE": ["♻️ Reduce, reu_______", "🗑️ Don't throw away", "🔄 Make new from old"],
+        "PLASTIC": ["🧴 Made from oil", "🥤 Bottles are made of it", "🐢 Sea turtles mistake it for food"],
+        "CARBON": ["⚫ Symbol C", "🌬️ CO2 has it", "💎 Diamonds are made of it"],
+        "CLIMATE": ["🌡️ Not the same as weather", "🔥 Global warming changes it", "❄️ Long-term patterns"],
+        "ENERGY": ["⚡ Powers everything", "☀️ Solar is one type", "💨 Wind power is another"],
+        "WASTE": ["🗑️ Trash", "🚮 Put it in the bin", "♻️ Better to recycle it"],
+        "POLLUTION": ["🏭 Bad for nature", "🌫️ Smog in cities", "🌊 Plastic in oceans"],
+        "NATURE": ["🌿 Trees and animals", "🏞️ Parks and forests", "🦋 All living things"],
+        "ECOSYSTEM": ["🦁 All living things in an area", "🌊 Coral reef is one", "🌲 Forest is one"],
+        "SUSTAINABLE": ["🌱 Can continue forever", "♻️ Good for future", "☀️ Renewable energy is this"],
+        "FOSSIL": ["🦴 Dinosaur bones", "⛽ Coal and oil are these", "🔍 Found in rocks"],
+        "EMISSION": ["💨 Car exhaust", "🏭 Factory smoke", "🌫️ CO2 release"],
+        "ATMOSPHERE": ["🌍 Layer around Earth", "🫁 Contains our air", "☁️ Where weather happens"],
+        "OXYGEN": ["🫁 What we breathe", "🌿 Trees make it", "🔥 Fire needs it"],
+        "HABITAT": ["🏡 Animal's home", "🌲 Forest for bears", "🏞️ Where creatures live"],
+        "CONSERVE": ["💚 Protect nature", "💧 Save water", "🌲 Don't waste"],
+        "COMPOST": ["🌱 Food scraps", "🍂 Rotting leaves", "🪴 Plant food"],
+        "BIODIVERSITY": ["🦋 Many species", "🌿 Variety of life", "🐘 Different animals"],
+        "PHOTOSYNTHESIS": ["🌿 Plants do this", "☀️ Needs sunlight", "🌬️ Takes CO2, makes O2"],
+        "DECOMPOSITION": ["🍂 Rotting leaves", "🍄 Mushrooms help", "🪲 Bugs eat dead things"],
+        "ENDANGERED": ["🐼 Pandas are this", "🦏 Rhinos are this", "⚠️ Might go extinct"],
+        "DEFORESTATION": ["🌲 Cutting trees", "🪓 Logging", "🏭 Destroying forests"],
+        "MICROPLASTIC": ["🔬 Tiny plastic", "🌊 In the ocean", "🐟 Fish eat them"],
+        "CARBON FOOTPRINT": ["👣 Your impact", "🚗 Driving creates it", "🌍 Affects climate"],
+        "ZERO WASTE": ["♻️ No trash", "🔄 Reuse everything", "🌱 Eco-friendly"],
+        "UPCYCLE": ["🔄 Make better", "🎨 Creative reuse", "♻️ Improve materials"],
+        "MIGRATION": ["🕊️ Birds flying south", "🐋 Whales traveling", "🦋 Monarch butterflies"],
+        "GLACIER": ["🏔️ River of ice", "❄️ Frozen for ages", "🌡️ Melting from warming"],
+        "GREENHOUSE": ["🏭 Traps heat", "🌡️ Global warming", "🌿 Plant growing"],
+        "RENEWABLE": ["☀️ Sun and wind", "♻️ Never runs out", "🌱 Clean energy"]
+    };
+
+    // ==================== ALL 179 CONNECTIONS DATABASE ====================
+    const connectionDatabase = [
+        // TREE connections (10)
+        { words: ["TREE", "AIR"], expected: "clean air", explanation: "🌳 *Trees are natural air purifiers!* Through photosynthesis, trees absorb carbon dioxide (a greenhouse gas) and release oxygen, which we breathe. One mature tree can provide enough oxygen for 4 people for an entire day. Trees also trap dust, pollen, and smoke particles on their leaves, removing them from the air. A single tree can absorb up to 48 pounds of carbon dioxide per year! Forests act as the 'lungs of the planet,' cleaning our air and making Earth habitable. Without trees, the air would be filled with much more pollution and less oxygen." },
+        { words: ["TREE", "SOIL"], expected: "root system", explanation: "🌱 *Tree roots are underground superheroes!* They create an intricate network that holds soil together, preventing erosion from wind and rain. This is especially important on hillsides and riverbanks where soil would otherwise wash away. Roots also create channels in the soil that allow water to soak deep into the ground, recharging groundwater supplies. As roots grow and decay, they add organic matter to the soil, making it richer and more fertile. This underground network also provides homes for countless microorganisms that keep soil healthy. Without tree roots, fertile topsoil would quickly wash or blow away." },
+        { words: ["TREE", "WATER"], expected: "hydration", explanation: "💧 *Trees need water to survive!* A large tree can drink up to 100 gallons of water per day. Trees absorb water through their roots and transport it up to their leaves through tiny tubes called xylem. This water is used for photosynthesis and to keep the tree cool through transpiration (like sweating). Trees also help regulate the water cycle by releasing water vapor into the air, which forms clouds and eventually falls as rain." },
+        { words: ["TREE", "SUN"], expected: "photosynthesis", explanation: "☀️ *Trees are solar-powered factories!* They use sunlight to convert water and carbon dioxide into food (glucose) through photosynthesis. The green pigment called chlorophyll captures sunlight energy. This process not only feeds the tree but also releases oxygen as a byproduct. Without sunlight, trees couldn't make food and would eventually die. That's why trees grow toward light and why forests have a dense canopy where most photosynthesis happens." },
+        { words: ["TREE", "BIRD"], expected: "bird habitat", explanation: "🕊️ *Trees are like apartment buildings for birds!* They provide safe places to build nests away from ground predators. Branches offer perches for singing and watching for danger. Trees also host insects, fruits, and seeds that birds eat. Woodpeckers even drill holes in trees for nesting. Many bird species depend entirely on trees for survival - without forests, they would have nowhere to live." },
+        { words: ["TREE", "FOREST"], expected: "woodland", explanation: "🌲 *Many trees together form a forest!* A forest isn't just a collection of trees - it's a complex community. The canopy (top layer) provides shade that creates a cool, moist environment below. The understory has smaller trees and shrubs. The forest floor is rich with decomposing leaves and fallen logs. Forests are home to countless species and provide essential services like cleaning air and water, storing carbon, and preventing erosion." },
+        { words: ["TREE", "LEAF"], expected: "canopy", explanation: "🍃 *The canopy is the roof of the forest!* The uppermost layer of branches and leaves forms a canopy that can be 100 feet above the ground. This canopy captures most of the sunlight, creates shade below, and provides habitat for countless creatures like monkeys, sloths, and birds. The canopy also intercepts rain, slowly releasing water to the forest floor and reducing erosion." },
+        { words: ["TREE", "OXYGEN"], expected: "oxygen production", explanation: "🌳 *Trees produce the oxygen we breathe!* Through photosynthesis, trees release oxygen as a byproduct. One mature tree can provide enough oxygen for 4 people daily. A large oak tree can produce enough oxygen for a family of four every single day. This is why forests are often called the 'lungs of the planet' - they generate much of the oxygen in our atmosphere." },
+        { words: ["TREE", "CARBON"], expected: "carbon storage", explanation: "🌲 *Trees are about 50% carbon by dry weight!* They absorb carbon dioxide from the atmosphere and store the carbon in their trunks, branches, leaves, and roots. A single tree can store about 1 ton of carbon by the time it's 40 years old. Forests globally store about 861 billion tons of carbon - equivalent to nearly 100 years of human emissions." },
+        { words: ["TREE", "HABITAT"], expected: "wildlife home", explanation: "🏡 *Forests provide shelter for 80% of land species!* From tiny insects to massive bears, countless animals depend on trees for food, shelter, and raising their young. Trees provide nesting sites, fruits and nuts to eat, and protection from weather and predators. When forests are cut down, animals lose their homes and many face extinction." },
+        
+        // WATER connections (12)
+        { words: ["WATER", "FISH"], expected: "aquatic life", explanation: "🐠 *Fish and water are inseparable!* Fish breathe by taking water into their mouths and passing it over their gills, which extract dissolved oxygen. They cannot survive out of water because their gills collapse and they can't absorb oxygen from air. Clean water is essential—pollutants can clog their gills, poison them, or destroy the insects and smaller creatures they eat. Different fish need different water conditions: some need fast-flowing rivers, others need still lakes, and some live in the deep ocean. When water becomes polluted or warms too much (from climate change), fish populations can collapse, affecting the entire food chain." },
+        { words: ["WATER", "SUN"], expected: "water cycle", explanation: "☀️💧 *The sun drives the water cycle!* Solar energy heats water in oceans, lakes, and rivers, causing evaporation - water turning into vapor. This vapor rises, cools, and condenses into clouds. When clouds get heavy, water falls as rain or snow. This cycle provides fresh water to all life on Earth and has been running for billions of years. Without the sun, there would be no evaporation, no clouds, no rain - and no fresh water." },
+        { words: ["WATER", "AIR"], expected: "humidity", explanation: "💨 *Water is always in the air around us!* Humidity is the amount of water vapor in the air. Warm air can hold more water vapor than cold air, which is why humid days feel sticky. When humid air cools, the water vapor condenses into tiny droplets, forming clouds, fog, or dew on grass. This invisible water in the air is essential for weather patterns and for bringing rain to different parts of the world." },
+        { words: ["WATER", "SOIL"], expected: "groundwater", explanation: "🌱 *Water soaks into the ground to become groundwater!* When rain falls, some water runs into rivers, but much of it soaks into the soil. This water percolates down through layers of soil and rock until it reaches underground aquifers - natural storage areas. Groundwater supplies wells and springs and keeps rivers flowing during dry periods. It's a vital source of drinking water for billions of people. Plants also tap into groundwater with their deep roots." },
+        { words: ["WATER", "OCEAN"], expected: "salt water", explanation: "🌊 *The ocean is salty!* Ocean water contains about 35 grams of salt per liter - that's 3.5% salt. This salt comes from rocks on land that are weathered by rain and carried to the sea by rivers over millions of years. When water evaporates, the salt stays behind, making the ocean salty. Different oceans have slightly different salt levels - the Atlantic is saltier than the Pacific. This salt affects ocean currents and the types of life that can live there." },
+        { words: ["WATER", "PLANT"], expected: "hydration", explanation: "💧 *Plants need water for photosynthesis!* Water is essential for photosynthesis, the process where plants make food. It also transports nutrients from the soil up through the plant. Plants lose water through tiny pores in their leaves called stomata - this process, called transpiration, helps pull more water up from the roots. Without enough water, plants wilt and eventually die." },
+        { words: ["WATER", "RIVER"], expected: "freshwater", explanation: "🏞️ *Rivers are Earth's freshwater arteries!* They carry melted snow and rain from mountains to the oceans. Along the way, they provide water for drinking, irrigation, and industry. Rivers also shape the landscape, carving canyons and creating fertile floodplains where agriculture thrives. Major civilizations throughout history developed along rivers - the Nile, Tigris, Euphrates, Indus, and Yellow Rivers." },
+        { words: ["WATER", "ICE"], expected: "freezing", explanation: "❄️ *Water freezes into ice at 32°F (0°C)!* When water freezes, it expands by about 9%, which is why ice floats - it's less dense than liquid water. This property is crucial for life - if ice sank, lakes and oceans would freeze solid from the bottom up, killing everything. Ice plays a major role in Earth's climate, reflecting sunlight back into space (the albedo effect). Glaciers and ice caps store about 69% of Earth's freshwater." },
+        { words: ["WATER", "CLOUD"], expected: "condensation", explanation: "☁️ *Clouds form when water vapor condenses!* As warm, moist air rises and cools, water vapor turns back into tiny liquid droplets that we see as clouds. Clouds aren't just beautiful - they're essential for the water cycle and for regulating Earth's temperature by reflecting sunlight. Different cloud types indicate different weather: fluffy cumulus clouds mean fair weather, while dark nimbostratus clouds bring steady rain." },
+        { words: ["WATER", "ENERGY"], expected: "hydro power", explanation: "⚡ *Flowing water can generate electricity!* Hydroelectric dams use the force of falling water to spin turbines connected to generators. This renewable energy source produces no air pollution and provides about 16% of the world's electricity. The largest dam in the world, China's Three Gorges Dam, can generate enough power for millions of homes. However, dams can also disrupt river ecosystems and fish migration." },
+        
+        // SUN connections (😎
+        { words: ["SUN", "ENERGY"], expected: "solar power", explanation: "☀️ *Solar energy is abundant!* Enough sunlight reaches Earth in one hour to power the world for a year. Solar panels capture this energy and convert it to electricity through photovoltaic cells. Solar power is now the cheapest form of electricity in history in many places, with costs dropping 90% in the last decade. It produces no pollution, no greenhouse gases, and the fuel is free. Rooftop solar panels allow homes to generate their own clean energy, and large solar farms can power entire communities." },
+        { words: ["SUN", "PLANT"], expected: "growth", explanation: "🌱 *Plants need sunlight to grow!* Light is one of the most important factors for plant growth. Plants use light energy to make food through photosynthesis. Without enough light, plants become pale and spindly as they stretch toward any available light. Different plants need different amounts of sun - some love full sun all day, while others thrive in shade. This is why forests have layers - tall trees get the most sun, while shade-loving plants grow beneath them." },
+        { words: ["SUN", "FLOWER"], expected: "blooming", explanation: "🌻 *Flowers need sunlight to bloom!* Many flowers turn to face the sun throughout the day, a behavior called heliotropism. Sunflowers are famous for this - young flower buds track the sun from east to west. Flowers need sunlight to bloom; without enough sun, they may not flower at all. The energy from sunlight is converted into the sugars that fuel flower production. Some flowers only open on sunny days, closing up when it's cloudy." },
+        { words: ["SUN", "AIR"], expected: "wind", explanation: "🌬️ *The sun creates wind!* The sun heats different parts of Earth unevenly - the equator gets more direct sunlight than the poles. Warm air rises, and cool air rushes in to replace it, creating wind. This global air circulation drives weather patterns and ocean currents. Wind energy is actually a form of solar energy! Modern wind turbines capture this moving air to generate clean electricity." },
+        { words: ["SUN", "WATER"], expected: "evaporation", explanation: "💧 *The sun drives evaporation!* Solar energy heats water in oceans, lakes, and rivers, turning liquid water into water vapor. This is the first step in the water cycle. The rate of evaporation depends on temperature, humidity, and wind speed. In hot, dry, windy conditions, evaporation happens quickly. This is why puddles disappear faster on sunny, windy days." },
+        { words: ["SUN", "HEAT"], expected: "warmth", explanation: "🔥 *The sun warms our planet!* Without the sun's heat, Earth would be a frozen ice ball with an average temperature of -18°C (0°F). The sun's energy drives weather, ocean currents, and supports all life. Different parts of Earth receive different amounts of sunlight, creating climate zones - tropical near the equator, polar at the poles. The changing angle of sunlight throughout the year causes seasons." },
+        { words: ["SUN", "CLIMATE"], expected: "global warming", explanation: "🌡️ *Increased solar energy absorption is warming the planet!* While the sun's output varies slightly, the current rapid warming is caused by greenhouse gases trapping heat, not by changes in the sun. However, the sun's energy drives the climate system. The extra heat trapped by greenhouse gases means more energy stays in the system, causing temperatures to rise." },
+        { words: ["SUN", "DAY"], expected: "daylight", explanation: "☀️ *The sun creates day and night!* Earth rotates once every 24 hours, so different parts face the sun at different times. The side facing the sun experiences day, while the side facing away experiences night. The length of daylight changes with seasons because Earth's axis is tilted. This tilt also causes the sun to be higher in the sky in summer, providing more direct light and heat." },
+        
+        // AIR connections (😎
+        { words: ["AIR", "OXYGEN"], expected: "breathing", explanation: "🫁 *We breathe oxygen from the air!* Earth's atmosphere is about 21% oxygen, which animals need to live. Plants produce oxygen through photosynthesis. When we breathe in, oxygen enters our lungs and passes into our blood, where it's carried to all our cells. Cells use oxygen to release energy from food. Without oxygen, humans can survive only about 3 minutes. The oxygen in our atmosphere was produced by ancient cyanobacteria and plants over billions of years." },
+        { words: ["AIR", "BIRD"], expected: "flight", explanation: "🕊️ *Birds are master aviators!* Their hollow bones make them lightweight, and their powerful chest muscles flap wings that create lift. They use air currents to soar for hours without flapping. The shape of their wings and tails helps them steer, dive, and even hover. Without air, birds couldn't fly, migrate, or escape predators. Air provides the density needed for wings to generate lift. Birds also use air to communicate through songs carried on the wind." },
+        { words: ["AIR", "POLLUTION"], expected: "smog", explanation: "🏭 *Air pollution creates smog!* Smog forms when pollutants from cars, factories, and power plants react with sunlight. Ground-level ozone, a major component of smog, irritates lungs and makes it hard to breathe. Smog is worse in cities with lots of traffic and sunny weather. It can be seen as a brownish haze. Breathing smoggy air over time can cause serious health problems like asthma and lung disease. This is why many cities now monitor air quality and issue warnings on bad days." },
+        { words: ["AIR", "WIND"], expected: "moving air", explanation: "💨 *Wind is air in motion!* Wind is created by differences in air pressure caused by uneven heating of Earth's surface. Warm air rises (low pressure), and cool air rushes in to replace it (high pressure). The greater the pressure difference, the stronger the wind. Wind shapes landscapes by eroding rocks and transporting sand and soil. Wind also carries seeds, pollen, and even animals like spiders that 'balloon' on silk threads." },
+        { words: ["AIR", "ATMOSPHERE"], expected: "Earth's layer", explanation: "🌍 *Air forms Earth's atmosphere!* The atmosphere is a thin layer of gases held by gravity. It extends about 480 km (300 miles) above Earth's surface but gets thinner with altitude. The atmosphere protects us from harmful solar radiation, burns up most meteoroids, and traps heat to keep Earth warm enough for life. Without atmosphere, Earth would be a frozen, lifeless rock like the moon." },
+        { words: ["AIR", "QUALITY"], expected: "clean air", explanation: "📊 *Air quality affects our health!* The Air Quality Index (AQI) measures pollutants like ozone, particulate matter, and carbon monoxide. Green (0-50) means good air quality. Yellow (51-100) is moderate. Orange (101-150) is unhealthy for sensitive groups. Red (151-200) is unhealthy for everyone. Purple (201-300) is very unhealthy, and maroon (301+) is hazardous. On bad air days, people are advised to stay indoors and limit exercise." },
+        { words: ["AIR", "EMISSION"], expected: "air pollution", explanation: "🏭 *Emissions pollute the air!* Cars, factories, power plants, and even natural sources like wildfires release pollutants into the air. These include carbon monoxide, sulfur dioxide, nitrogen oxides, and particulate matter. Many countries have laws limiting emissions to protect air quality. Catalytic converters in cars, scrubbers in factory smokestacks, and cleaner fuels all help reduce harmful emissions." },
+        { words: ["AIR", "BREATHE"], expected: "respiration", explanation: "💨 *Breathing is essential for life!* Humans breathe about 20,000 times per day, moving about 11,000 liters of air. Each breath brings oxygen into our bodies and removes carbon dioxide. The air we breathe is mostly nitrogen (78%) and oxygen (21%), with small amounts of other gases. Breathing also helps regulate our body's pH and temperature. Deep breathing can reduce stress and improve health." },
+        
+        // OCEAN connections (😎
+        { words: ["OCEAN", "PLASTIC"], expected: "ocean pollution", explanation: "🌊 *8 million tons of plastic enter oceans yearly!* This is like dumping a garbage truck full of plastic into the ocean every minute. This plastic breaks down into microplastics that fish and other marine animals mistake for food. Sea turtles think plastic bags are jellyfish. Seabirds feed plastic to their chicks. The plastic stays in the ocean for hundreds of years, harming wildlife the entire time. The Great Pacific Garbage Patch is now twice the size of Texas!" },
+        { words: ["OCEAN", "CARBON"], expected: "carbon sink", explanation: "🌍 *Oceans absorb about 25% of human CO2 emissions!* Phytoplankton (tiny marine plants) absorb CO2 through photosynthesis. When they die, they sink, carrying carbon to the deep ocean where it can stay for centuries. This 'biological pump' is crucial for regulating climate. However, absorbed CO2 makes ocean water more acidic, harming shell-forming organisms like corals and oysters." },
+        { words: ["OCEAN", "LIFE"], expected: "marine ecosystem", explanation: "🐋 *Oceans teem with life!* From microscopic plankton to the largest animals ever (blue whales), oceans support incredible diversity. Scientists estimate 91% of marine species are still undiscovered. Coral reefs, though covering less than 1% of the ocean floor, host 25% of marine species. The deep sea has ecosystems around hydrothermal vents where life exists without sunlight." },
+        { words: ["OCEAN", "CLIMATE"], expected: "climate regulation", explanation: "🌡️ *Oceans regulate Earth's climate!* They absorb about 90% of excess heat from global warming. Without oceans, climate change would be much worse. Ocean currents distribute heat around the planet - the Gulf Stream carries warm water from the tropics to Europe, making it much warmer. Changes in ocean temperature affect weather patterns worldwide, from hurricanes to droughts." },
+        { words: ["OCEAN", "ENERGY"], expected: "tidal power", explanation: "⚡ *The ocean can generate clean energy!* Tidal power captures energy from rising and falling tides. Wave power harnesses energy from surface waves. Ocean thermal energy conversion uses temperature differences between surface and deep water. France built the first tidal power plant in 1966, and it's still operating. While promising, marine energy must be developed carefully to avoid harming marine life." },
+        { words: ["OCEAN", "ACIDIFICATION"], expected: "ocean chemistry", explanation: "🧪 *Ocean acidification is climate change's 'evil twin'!* As oceans absorb more CO2, chemical reactions increase acidity. Since the Industrial Revolution, ocean acidity has increased by 30%. This makes it harder for organisms like corals, oysters, and plankton to build their calcium carbonate shells. If acidity continues rising, these organisms could dissolve faster than they can grow, collapsing marine food webs." },
+        { words: ["OCEAN", "CORAL"], expected: "coral reef", explanation: "🪸 *Coral reefs are the 'rainforests of the sea'!* Though covering less than 1% of the ocean floor, they support 25% of all marine species. Reefs provide food, shelter, and breeding grounds for countless fish. The relationship between fish and coral is symbiotic - fish get protection, and coral get nutrients from fish waste. Sadly, coral reefs are threatened by climate change, ocean acidification, and pollution." },
+        { words: ["OCEAN", "WAVE"], expected: "wave energy", explanation: "🌊 *Waves are powerful forces!* Created by wind blowing across the ocean, waves can travel thousands of miles. The biggest recorded wave was 100 feet tall. Waves shape coastlines through erosion and deposition. Wave energy could potentially provide renewable power, though technology is still developing. The energy in waves is enormous - just 0.1% of ocean wave energy could power the world five times over." },
+        
+        // FOREST connections (😎
+        { words: ["FOREST", "ANIMAL"], expected: "wildlife habitat", explanation: "🏞️ *80% of land species live in forests!* Trees provide food (nuts, fruits, leaves, bark), shelter (hollow trunks, dense branches), and nesting sites. A single oak tree can support over 500 different species of insects, birds, and mammals. Forests create microclimates - cool, moist environments that many creatures need. When forests are cut down, animals lose their homes and often cannot survive elsewhere." },
+        { words: ["FOREST", "CARBON"], expected: "carbon storage", explanation: "🌲 *Forests store massive amounts of carbon!* Trees are about 50% carbon by dry weight. Globally, forests store about 861 billion tons of carbon - equivalent to nearly 100 years of human emissions. When forests are burned or cleared, this carbon is released back into the atmosphere, accelerating climate change. Protecting existing forests and planting new ones are crucial climate solutions." },
+        { words: ["FOREST", "WATER"], expected: "watershed protection", explanation: "💧 *Forests protect our water supplies!* Forest soils act like sponges, absorbing rainfall and slowly releasing it, preventing floods and ensuring streams flow during dry periods. Tree roots filter pollutants and stabilize riverbanks. Over 180 million Americans get their drinking water from forested watersheds. Deforestation leads to erosion, water pollution, and unreliable water supplies." },
+        { words: ["FOREST", "AIR"], expected: "oxygen production", explanation: "🌬️ *Forests produce much of our oxygen!* Through photosynthesis, trees release oxygen while absorbing carbon dioxide. The Amazon rainforest alone produces about 20% of Earth's oxygen. However, oxygen production isn't the only benefit - forests also filter air pollutants, trap dust, and release water vapor that cools the air. A single tree can remove 26 pounds of carbon dioxide per year." },
+        { words: ["FOREST", "DEFORESTATION"], expected: "forest loss", explanation: "⚠️ *Deforestation is a global crisis!* We lose about 10 million hectares of forest yearly - an area larger than Portugal. The main causes are agriculture (cattle ranching, palm oil, soy), logging, and mining. Tropical deforestation accounts for about 10% of global carbon emissions. Deforestation also fragments habitats, making species more vulnerable to extinction." },
+        { words: ["FOREST", "RAINFOREST"], expected: "tropical forest", explanation: "🌴 *Rainforests are Earth's most diverse ecosystems!* Though they cover only 6% of land surface, they contain over half of all species. A single hectare in the Amazon can have 300 tree species - more than all of North America. Rainforests receive 80+ inches of rain yearly, creating layered structure from forest floor to emergent trees towering 200 feet high." },
+        { words: ["FOREST", "CONSERVE"], expected: "forest protection", explanation: "💚 *Conserving forests is essential!* Protected areas like national parks and forest reserves safeguard biodiversity and ecosystem services. Indigenous territories, where traditional practices maintain forest health, are often the best-protected forests. Forest conservation also means sustainable logging - harvesting trees in ways that maintain forest structure and allow regrowth." },
+        { words: ["FOREST", "WILDLIFE"], expected: "biodiversity", explanation: "🦌 *Forest wildlife is incredibly diverse!* From tiny insects to massive elephants, forests support life at all scales. Keystone species like wolves and beavers shape forest ecosystems. Indicator species like salamanders and lichens tell us about forest health. Flagship species like pandas and orangutans inspire conservation. Forest wildlife provides essential services - pollination, seed dispersal, pest control." },
+        
+        // RECYCLE connections (6)
+        { words: ["RECYCLE", "PLASTIC"], expected: "plastic recycling", explanation: "♻️ *Only 9% of plastic ever made has been recycled!* The rest ends up in landfills, oceans, or is burned. Recycling plastic saves energy - making new plastic from recycled material uses 75% less energy than making it from raw petroleum. However, plastic can only be recycled a few times because the polymer chains break down. Different types of plastic (labeled #1 through #7) require different recycling processes." },
+        { words: ["RECYCLE", "WASTE"], expected: "waste management", explanation: "🗑️ *Recycling is key to waste management!* The average American produces about 4.5 pounds of trash daily. Recycling diverts materials from landfills, saving resources and energy. A comprehensive waste management hierarchy is: Reduce (prevent waste), Reuse (use items again), Recycle (process materials), Recover (energy from waste), and Landfill (last resort). Many cities now aim for 'zero waste'." },
+        { words: ["RECYCLE", "PAPER"], expected: "paper recycling", explanation: "📄 *Paper is one of the easiest materials to recycle!* Recycling paper saves trees, water, and energy. Making recycled paper uses 40% less energy and produces 35% less water pollution than virgin paper. Paper can be recycled 5-7 times before fibers become too short. Most paper products - newspaper, office paper, cardboard - are recyclable, but contaminated paper usually isn't." },
+        { words: ["RECYCLE", "GLASS"], expected: "glass recycling", explanation: "🥃 *Glass can be recycled forever!* Glass is made from sand, soda ash, and limestone. It can be recycled endlessly without losing quality. Recycling glass saves 30% energy compared to making new glass. Glass must be sorted by color (clear, green, brown) because mixed colors produce unusable glass. Unlike plastic, glass doesn't release harmful chemicals when melted." },
+        { words: ["RECYCLE", "METAL"], expected: "metal recycling", explanation: "🥫 *Metal recycling is highly efficient!* Aluminum cans can be recycled and back on store shelves in 60 days. Recycling aluminum saves 95% energy compared to making new aluminum from bauxite ore. Steel is the world's most recycled material - about 80% of steel ever produced is still in use. Recycling metals reduces mining, which has huge environmental impacts." },
+        { words: ["RECYCLE", "ENERGY"], expected: "energy recovery", explanation: "⚡ *Waste can generate energy!* Waste-to-energy plants burn trash at high temperatures, generating electricity while reducing waste volume by 90%. Modern plants have pollution controls that capture harmful emissions. While better than landfilling, burning waste shouldn't replace recycling - it's better to reuse materials than burn them. Some facilities also capture methane from landfills to generate power." },
+        
+        // PLASTIC connections (6)
+        { words: ["PLASTIC", "WASTE"], expected: "plastic waste", explanation: "🗑️ *Plastic waste is everywhere!* The average plastic bag is used for 12 minutes but takes 500 years to decompose. Most plastic ends up in landfills or oceans, where it harms wildlife. Plastic production has increased 200-fold since 1950. By 2050, oceans could contain more plastic than fish by weight. Solving this requires reducing production, improving waste management, and cleaning up existing pollution." },
+        { words: ["PLASTIC", "BOTTLE"], expected: "plastic container", explanation: "🧴 *Plastic bottles are a major pollution source!* Americans use about 50 billion plastic water bottles yearly - 1,500 per second. Most are PET (#1) plastic. Only about 30% get recycled; the rest end up in landfills or oceans. A bottle takes 450 years to decompose. Reusable bottles are much better - if everyone used them, we'd save billions of bottles annually." },
+        { words: ["PLASTIC", "MICROPLASTIC"], expected: "plastic breakdown", explanation: "🔬 *Plastic breaks down into microplastics!* Sunlight, waves, and abrasion break larger plastics into tiny particles under 5mm. These microplastics are everywhere - in oceans, rivers, soil, air, even Arctic ice. They've been found in 114 marine species, and in human blood and placentas. Microplastics can absorb toxic chemicals and release them when ingested. Their health effects are still being studied." },
+        { words: ["PLASTIC", "ANIMAL"], expected: "wildlife harm", explanation: "🦜 *Plastic harms countless animals!* Over 700 species have encountered ocean plastic. Animals get entangled in plastic - seals in fishing nets, birds in six-pack rings. They ingest plastic - whales with stomachs full of bags, seabirds feeding plastic to chicks. Sharp plastic injures animals. Toxic additives leach into tissues. Plastic has caused deaths of endangered species like Hawaiian monk seals." },
+        { words: ["PLASTIC", "BAG"], expected: "single-use plastic", explanation: "🛍️ *Plastic bags are a major pollution problem!* The average plastic bag is used for 12 minutes but takes 500 years to decompose. Worldwide, we use 5 trillion bags yearly. They're among the top 10 items found in beach cleanups. Animals mistake them for food - sea turtles think they're jellyfish. Over 100 countries have banned or taxed single-use plastic bags. Reusable bags are a simple solution." },
+        { words: ["PLASTIC", "ENVIRONMENT"], expected: "plastic crisis", explanation: "🌍 *Plastic pollution is a global crisis!* Production has increased 200-fold since 1950. By 2050, oceans could contain more plastic than fish by weight. Plastic has been found everywhere - from Mount Everest to the Mariana Trench. The problem crosses borders, with plastic from one country washing up on another's shores. Solving it requires reducing production, improving waste management, and cleaning up existing pollution." },
+        
+        // CARBON connections (6)
+        { words: ["CARBON", "CLIMATE"], expected: "global warming", explanation: "🌡️ *Carbon dioxide traps heat in our atmosphere!* Since the Industrial Revolution, humans have burned huge amounts of coal, oil, and gas, releasing ancient carbon into the air. CO2 levels have increased by nearly 50% since 1750. This extra CO2 acts like a blanket, making Earth warmer. The planet has already warmed by 1.2°C, causing more extreme weather, melting ice caps, and rising sea levels." },
+        { words: ["CARBON", "OXYGEN"], expected: "CO2", explanation: "🌫️ *Carbon dioxide is carbon + oxygen!* CO2 is a greenhouse gas that traps heat. Plants use it for photosynthesis, releasing oxygen back into the air. CO2 makes up about 0.04% of the atmosphere, but it's powerful - each molecule traps heat for 100+ years. Human activities have increased CO2 by nearly 50% since 1750. Current levels are higher than any time in the last 800,000 years." },
+        { words: ["CARBON", "EMISSION"], expected: "carbon release", explanation: "🏭 *Carbon emissions come from many sources!* Burning coal, oil, and gas for electricity, heat, and transportation is the biggest source. Deforestation releases stored carbon. Industrial processes like cement making release CO2. Agriculture releases methane and nitrous oxide, also greenhouse gases. Global CO2 emissions are about 36 billion tons yearly - 5 tons per person, but unevenly distributed." },
+        { words: ["CARBON", "FOOTPRINT"], expected: "personal impact", explanation: "👣 *Your carbon footprint is the total greenhouse gases produced by your activities!* The average American footprint is 16 tons per year. To avoid catastrophe, we need to reach about 2 tons per person by 2050. Major contributors: transportation (cars, planes), home energy (heating, cooling, electricity), food (especially meat), and goods we buy. Many online calculators help estimate your footprint." },
+        { words: ["CARBON", "REDUCE"], expected: "emission reduction", explanation: "📉 *Reducing carbon emissions is urgent!* Simple steps: drive less (walk, bike, public transit), use less energy (LED bulbs, efficient appliances, better insulation), eat less meat, waste less food, buy less stuff. Support policies that promote renewable energy, carbon pricing, and efficiency standards. Vote for climate action. Every ton of CO2 avoided helps." },
+        { words: ["CARBON", "OFFSET"], expected: "carbon credit", explanation: "🎟️ *Carbon offsets let you compensate for emissions!* You pay for projects that reduce emissions elsewhere - planting trees, distributing clean cookstoves, capturing landfill methane. One offset represents one ton of CO2 reduced. Quality varies - good offsets are 'additional' (wouldn't happen without funding), permanent, and not double-counted. Critics worry offsets delay necessary emission cuts." },
+        
+        // CLIMATE connections (6)
+        { words: ["CLIMATE", "CHANGE"], expected: "climate change", explanation: "🌡️ *Climate change is the defining issue of our time!* Earth has warmed 1.2°C since pre-industrial times. This warming is caused by human activities, especially burning fossil fuels. Effects include more extreme weather (heatwaves, droughts, floods, hurricanes), melting ice caps, rising sea levels, and shifting seasons. These changes threaten food production, water supplies, infrastructure, and ecosystems." },
+        { words: ["CLIMATE", "WARMING"], expected: "global warming", explanation: "🔥 *Global warming means Earth is heating up!* The last decade was the hottest on record. 2023 was the hottest year ever. Warming is accelerating - the rate has doubled since 1981. Land is warming faster than oceans. The Arctic is warming 3-4 times faster than global average. Even 1.5°C warming will have severe impacts. We're on track for 2.7°C warming with current policies." },
+        { words: ["CLIMATE", "ACTION"], expected: "climate action", explanation: "🌱 *Climate action includes many solutions!* Renewable energy (solar, wind) instead of fossil fuels. Energy efficiency in buildings, industry, and transport. Protecting and restoring forests. Sustainable agriculture. Electrifying everything and cleaning up electricity. Carbon capture technology. Individual actions (reduce, reuse, recycle; eat less meat; drive less) and collective action (voting, activism, policy change) both matter." },
+        { words: ["CLIMATE", "CRISIS"], expected: "climate emergency", explanation: "⚠️ *Scientists call it a climate crisis!* Over 15,000 scientists have signed a warning that 'untold suffering' is ahead without urgent action. The Intergovernmental Panel on Climate Change (IPCC) says we have only a few years to make deep emission cuts to avoid catastrophic warming. Young people worldwide have joined climate strikes, demanding action. Over 2,000 jurisdictions have declared climate emergencies." },
+        { words: ["CLIMATE", "WEATHER"], expected: "climate patterns", explanation: "🌤️ *Climate is long-term weather patterns!* Weather changes day to day, but climate is the average over decades. Climate change means these long-term patterns are shifting. Some places are getting drier, others wetter. Storms are becoming more intense. Heatwaves are more frequent and severe. These changes affect agriculture, water supplies, and ecosystems worldwide." },
+        { words: ["CLIMATE", "FUTURE"], expected: "climate future", explanation: "🔮 *Future climate depends on choices today!* If we continue high emissions, warming could reach 4°C or more by 2100, causing catastrophic impacts. If we aggressively cut emissions, we can limit warming to 1.5°C. Every fraction of a degree matters - the difference between 1.5°C and 2°C means saving or losing most coral reefs, billions more people exposed to extreme heat, and much higher sea level rise." },
+        
+        // ENERGY connections (6)
+        { words: ["ENERGY", "WIND"], expected: "wind power", explanation: "💨 *Wind turbines generate clean electricity!* One large turbine can power 1,500 homes. Wind power is clean, renewable, and getting cheaper every year. Many countries now get a significant portion of their electricity from wind farms on land and at sea. Offshore winds are especially strong and consistent, making them ideal for power generation. Denmark sometimes gets more than half its electricity from wind!" },
+        { words: ["ENERGY", "SUN"], expected: "solar power", explanation: "☀️ *Solar is the cheapest electricity in history!* Costs have dropped 90% in the last decade. Solar panels convert sunlight directly into electricity with no moving parts, no pollution, and minimal maintenance. Rooftop solar allows homes to generate their own power. Large solar farms can power entire communities. Solar energy is now competitive with fossil fuels even without subsidies in many places." },
+        { words: ["ENERGY", "CONSERVE"], expected: "energy efficiency", explanation: "💡 *Saving energy saves money and the planet!* LED bulbs use 75% less energy than incandescent. Efficient appliances, better insulation, and smart thermostats all reduce energy use. Conservation is often the cheapest and fastest way to reduce emissions. The average US home could save 25% on energy bills with efficiency upgrades. Energy efficiency also creates jobs in manufacturing and installation." },
+        { words: ["ENERGY", "RENEWABLE"], expected: "clean energy", explanation: "🌱 *Renewable energy comes from sources that naturally replenish!* Solar, wind, hydro, geothermal, and biomass are the main types. Renewables now provide about 29% of global electricity. Costs have fallen dramatically - solar is now the cheapest power source in history in many places. Renewables create jobs (over 12 million worldwide), reduce pollution, and increase energy independence." },
+        { words: ["ENERGY", "FOSSIL"], expected: "fossil fuel", explanation: "⛽ *Fossil fuels are ancient sunlight stored underground!* Coal, oil, and natural gas formed from organisms that lived millions of years ago. They're nonrenewable - once used, they're gone forever. At current rates, known oil reserves will last about 50 years. Burning fossil fuels is the main cause of climate change, accounting for about 75% of global greenhouse gas emissions." },
+        { words: ["ENERGY", "GRID"], expected: "power system", explanation: "🔌 *The electric grid delivers power!* It's a complex network of power plants, transmission lines, substations, and local distribution. The grid must balance supply and demand second-by-second. Renewables add challenges because solar and wind vary. Solutions include storage (batteries), better transmission connections, demand response (shifting usage), and smart grid technology." },
+        
+        // WASTE connections (4)
+        { words: ["WASTE", "LANDFILL"], expected: "waste disposal", explanation: "🗑️ *Landfills are where most trash goes!* Modern landfills are engineered - lined with clay and plastic, with systems to collect leachate (liquid that filters through) and methane gas. Methane, a potent greenhouse gas, can be captured for energy. Landfills take up space, can leak if not maintained, and create odors. Many communities are running out of landfill space." },
+        { words: ["WASTE", "FOOD"], expected: "food waste", explanation: "🥕 *Food waste is a huge problem!* About one-third of all food produced - 1.3 billion tons - is wasted yearly. This wastes water, land, energy, and labor. Rotting food in landfills produces methane. In developed countries, consumers waste food; in developing countries, most waste happens before reaching consumers. Solutions include better storage, 'ugly' produce acceptance, meal planning, and composting." },
+        { words: ["WASTE", "ZERO"], expected: "zero waste", explanation: "♻️ *Zero waste aims to send nothing to landfill!* It follows the 5 R's: Refuse, Reduce, Reuse, Recycle, Rot. Zero waste practitioners carry reusable bags, bottles, containers; buy in bulk; avoid packaging; compost; repair items; buy secondhand. Some families have achieved 'zero waste' by carefully managing what they consume. Zero waste also saves money and simplifies life." },
+        { words: ["WASTE", "INCINERATION"], expected: "waste burning", explanation: "🔥 *Incineration burns waste to generate energy!* Modern waste-to-energy plants burn at very high temperatures, reducing waste volume by 90% and producing electricity. Air pollution controls capture harmful emissions. However, incinerators are expensive, can discourage recycling, and still emit CO2. Some environmental groups oppose them; others see them as better than landfilling." },
+        
+        // POLLUTION connections (4)
+        { words: ["POLLUTION", "AIR"], expected: "air pollution", explanation: "🌫️ *Air pollution harms health and climate!* Major pollutants include particulate matter (soot), ground-level ozone (smog), nitrogen oxides, sulfur dioxide, carbon monoxide, and lead. Sources: vehicles, power plants, industry, wildfires. Air pollution causes 7 million premature deaths yearly - more than AIDS, malaria, and tuberculosis combined. It also damages crops, forests, and buildings." },
+        { words: ["POLLUTION", "WATER"], expected: "water pollution", explanation: "💧 *Water pollution threatens aquatic life and human health!* Sources include industrial discharge, sewage, agricultural runoff (fertilizers, pesticides), oil spills, and plastic. Nutrient pollution causes algal blooms that create dead zones - areas with too little oxygen for life. The Gulf of Mexico dead zone averages 5,000 square miles. Contaminated drinking water causes diseases like cholera and typhoid." },
+        { words: ["POLLUTION", "HEALTH"], expected: "health impact", explanation: "🏥 *Pollution has severe health impacts!* Air pollution causes respiratory diseases like asthma, bronchitis, and lung cancer. Water pollution causes gastrointestinal diseases. Chemical pollution can cause cancer, birth defects, and neurological damage. Children, elderly, and those with existing health conditions are most vulnerable. The World Health Organization estimates 9 million premature deaths yearly from pollution." },
+        { words: ["POLLUTION", "FACTORY"], expected: "industrial pollution", explanation: "🏭 *Factories can be major polluters!* They release chemicals into air and water, generate hazardous waste, and often locate in low-income communities (environmental justice issue). The Clean Air and Clean Water Acts have reduced US industrial pollution, but many countries have weaker regulations. Some industries have made progress - reducing toxic releases, treating wastewater, capturing emissions." },
+        
+        // SOIL connections (4)
+        { words: ["SOIL", "WORM"], expected: "aeration", explanation: "🪱 *Earthworms are soil engineers!* Charles Darwin studied worms for 40 years and concluded they're one of the most important animals. Worms create burrows that aerate soil and allow water to penetrate. They eat organic matter and excrete nutrient-rich castings. A single acre can have over a million worms, processing tons of soil annually. Worms are so important that healthy soil is defined by worm activity." },
+        { words: ["SOIL", "PLANT"], expected: "growth", explanation: "🌱 *Plants grow in soil!* Soil provides anchorage, water, and essential nutrients. Healthy soil teems with life - bacteria, fungi, worms, and insects all contribute to fertility. Soil organic matter, from decomposed plants and animals, holds water and nutrients. Without soil, agriculture would be impossible. Soil formation is extremely slow - it can take 500 years to form one inch of topsoil." },
+        { words: ["SOIL", "NUTRIENTS"], expected: "fertility", explanation: "🌾 *Soil provides nutrients for plants!* Essential nutrients include nitrogen (for growth), phosphorus (for roots and flowers), potassium (for overall health), and many micronutrients. These come from weathered rock and decomposed organic matter. Plants absorb nutrients dissolved in water through their roots. Depleted soil must be fertilized to grow crops, which is why farmers rotate crops and add compost." },
+        { words: ["SOIL", "EROSION"], expected: "loss", explanation: "⚠️ *Soil erosion is a serious problem!* Topsoil, the most fertile layer, can be washed or blown away. Worldwide, we're losing soil 10-40 times faster than it forms. Deforestation, overgrazing, and poor farming practices accelerate erosion. The Dust Bowl of the 1930s showed how devastating erosion can be. Preventing erosion through cover crops, terracing, and reforestation is essential for food security." },
+        
+        // ECOSYSTEM connections (4)
+        { words: ["ECOSYSTEM", "HABITAT"], expected: "ecological balance", explanation: "🌍 *An ecosystem is a complex web of life where everything is connected!* A habitat is where a specific species lives, but an ecosystem includes all living things in an area plus the non-living things (soil, water, air, sunlight) and how they interact. In a healthy ecosystem, every species plays a role: predators control prey populations, pollinators help plants reproduce, decomposers recycle nutrients." },
+        { words: ["ECOSYSTEM", "BIODIVERSITY"], expected: "species variety", explanation: "🦋 *Ecosystem health depends on biodiversity!* More species means more resilience - if one species declines, others fill its role. Diverse ecosystems better withstand disturbances like drought, fire, or disease. Each species plays a unique role - predators control prey, pollinators enable plants to reproduce, decomposers recycle nutrients. Losing biodiversity weakens ecosystems, like removing rivets from an airplane." },
+        { words: ["ECOSYSTEM", "FOOD WEB"], expected: "energy flow", explanation: "🕸️ *Food webs show who eats whom!* At the base are producers (plants, algae) that capture sun energy. Herbivores eat producers. Carnivores eat herbivores. Apex predators have no natural enemies. Decomposers break down dead things, returning nutrients. Removing any species can affect the whole web. For example, eliminating wolves allowed elk to overgraze, changing vegetation and stream courses." },
+        { words: ["ECOSYSTEM", "DECOMPOSER"], expected: "nutrient cycling", explanation: "🍄 *Decomposers are nature's recyclers!* Fungi, bacteria, worms, and insects break down dead plants and animals, releasing nutrients for new growth. Without decomposers, we'd be buried in dead stuff and nutrients would be locked away. A single teaspoon of soil can contain billions of decomposers. They're essential for agriculture - healthy soil teems with decomposer life." },
+        
+        // SUSTAINABLE connections (4)
+        { words: ["SUSTAINABLE", "ENERGY"], expected: "renewable power", explanation: "🌱 *Sustainable energy never runs out!* Solar, wind, hydro, and geothermal provide clean power without greenhouse gas emissions. Many countries now aim for 100% renewable electricity. Costa Rica has run entirely on renewables for months at a time! Sustainable energy also creates jobs and reduces dependence on imported fossil fuels." },
+        { words: ["SUSTAINABLE", "FUTURE"], expected: "green future", explanation: "🌍 *A sustainable future is possible!* It means meeting our needs without compromising future generations' ability to meet theirs. This requires renewable energy, efficient use of resources, protection of ecosystems, and social equity. Many cities, companies, and countries have sustainability plans. The UN Sustainable Development Goals provide a roadmap. Achieving sustainability requires changes in technology, policy, and behavior." },
+        { words: ["SUSTAINABLE", "LIVING"], expected: "eco-friendly lifestyle", explanation: "🏡 *Sustainable living reduces environmental impact!* It includes: reducing energy and water use, choosing renewable energy, eating less meat, wasting less food, avoiding single-use plastics, buying less stuff, choosing sustainable products, and supporting sustainable companies. No one is perfect, but every action helps. Sustainable living can also save money and improve health." },
+        { words: ["SUSTAINABLE", "AGRICULTURE"], expected: "eco-farming", explanation: "🌾 *Sustainable agriculture protects soil, water, and biodiversity!* Practices include crop rotation, cover crops, reduced tillage, integrated pest management, and agroforestry (integrating trees). Organic farming avoids synthetic pesticides and fertilizers. Sustainable agriculture also ensures fair treatment of farmworkers and local communities. It can produce enough food while reducing environmental harm." },
+        
+        // FOSSIL connections (4)
+        { words: ["FOSSIL", "FUEL"], expected: "nonrenewable energy", explanation: "⛽ *Fossil fuels are ancient sunlight stored underground!* Coal, oil, and natural gas formed from organisms that lived millions of years ago. Over millions of years, heat and pressure transformed these remains into energy-rich substances. We burn them for energy, but this releases carbon that was locked away for eons, adding huge amounts of CO2 to the atmosphere. Fossil fuels are nonrenewable - they take millions of years to form, but we're using them thousands of times faster than they're created." },
+        { words: ["FOSSIL", "COAL"], expected: "carbon rock", explanation: "⛏️ *Coal is the most carbon-intensive fossil fuel!* Formed from ancient swamp plants, coal powered the Industrial Revolution. It's still used for about 36% of global electricity. Coal mining devastates landscapes (mountaintop removal) and harms miners' health (black lung disease). Burning coal releases CO2, sulfur dioxide (acid rain), mercury, and particulate matter. Many countries are phasing out coal." },
+        { words: ["FOSSIL", "OIL"], expected: "petroleum", explanation: "🛢️ *Oil powers transportation and makes plastics!* Formed from marine organisms, oil is drilled from underground reservoirs. It's refined into gasoline, diesel, jet fuel, heating oil, and petrochemicals for plastics. Oil spills (Exxon Valdez, Deepwater Horizon) cause enormous damage. Oil extraction can pollute water and disrupt communities. Transportation emissions are a major climate challenge." },
+        { words: ["FOSSIL", "GAS"], expected: "natural gas", explanation: "⛽ *Natural gas is the 'cleanest' fossil fuel!* It's mostly methane, burning with less CO2 and air pollution than coal. It's used for electricity, heating, and cooking. But methane leaks (from wells, pipelines) are potent greenhouse gas - 80 times stronger than CO2 over 20 years. Fracking (hydraulic fracturing) to extract gas can cause water contamination and earthquakes." },
+        
+        // EMISSION connections (4)
+        { words: ["EMISSION", "GREENHOUSE"], expected: "gas emission", explanation: "🏭 *Greenhouse gas emissions are warming the planet!* Carbon dioxide, methane, and nitrous oxide trap heat. Human activities have dramatically increased these gases since the Industrial Revolution. The main sources are burning fossil fuels, agriculture, deforestation, and industrial processes. Reducing emissions is essential to limit global warming to safe levels." },
+        { words: ["EMISSION", "REDUCE"], expected: "emission control", explanation: "📉 *Reducing emissions is essential to limit warming!* Strategies include transitioning to renewable energy, improving energy efficiency, electrifying transportation, reducing deforestation, and changing agricultural practices. Carbon pricing (cap-and-trade or carbon taxes) creates economic incentives to reduce emissions. Many countries have pledged to achieve net-zero emissions by 2050." },
+        { words: ["EMISSION", "FACTORY"], expected: "industrial emission", explanation: "🏭 *Factories emit various pollutants!* They release CO2 (climate), sulfur dioxide (acid rain), nitrogen oxides (smog), particulate matter (health), and toxic chemicals. The Clean Air Act has reduced US industrial emissions significantly, but global emissions keep rising. Some factories now use carbon capture technology, but it's expensive and not widely deployed." },
+        { words: ["EMISSION", "VEHICLE"], expected: "car exhaust", explanation: "🚗 *Cars and trucks produce significant pollution!* They emit CO2 (climate), nitrogen oxides (smog), particulate matter (soot), and carbon monoxide. Electric vehicles eliminate tailpipe emissions, though their batteries have environmental impacts. Public transit, biking, walking, and telecommuting reduce vehicle pollution. Stricter emissions standards have dramatically cut pollution from new vehicles." },
+        
+        // ATMOSPHERE connections (4)
+        { words: ["ATMOSPHERE", "OZONE"], expected: "ozone layer", explanation: "🌍 *The ozone layer blocks harmful UV radiation!* Located in the stratosphere, it absorbs most of the sun's harmful ultraviolet radiation. The ozone hole, caused by CFCs (chlorofluorocarbons), was discovered in the 1980s. The Montreal Protocol (1987) banned CFCs, and the ozone layer is slowly healing. This is one of the greatest environmental success stories." },
+        { words: ["ATMOSPHERE", "GREENHOUSE"], expected: "atmospheric gases", explanation: "🏭 *Greenhouse gases in the atmosphere trap heat!* The natural greenhouse effect keeps Earth warm enough for life - about 15°C average instead of -18°C without it. But human activities have increased these gases, causing too much warming. The main greenhouse gases are carbon dioxide, methane, nitrous oxide, and water vapor." },
+        { words: ["ATMOSPHERE", "LAYER"], expected: "atmospheric layer", explanation: "🌬️ *The atmosphere has layers!* The troposphere (0-12 km) is where weather happens. The stratosphere (12-50 km) contains the ozone layer. The mesosphere (50-80 km) is where meteors burn up. The thermosphere (80-700 km) has auroras. The exosphere (700+ km) gradually fades into space. Each layer plays a different role in protecting life on Earth." },
+        { words: ["ATMOSPHERE", "WEATHER"], expected: "atmospheric conditions", explanation: "☁️ *The atmosphere creates weather!* Weather is the day-to-day state of the atmosphere - temperature, humidity, precipitation, wind. It's driven by the sun's energy heating the atmosphere unevenly. The interaction between air masses of different temperatures and humidity creates all weather phenomena. Meteorologists study the atmosphere to predict weather." },
+        
+        // OXYGEN connections (4)
+        { words: ["OXYGEN", "PLANT"], expected: "plant release", explanation: "🌿 *Plants release oxygen as a byproduct of photosynthesis!* They take in carbon dioxide and water, use sunlight to make glucose, and release oxygen. The oxygen in our atmosphere was produced by ancient cyanobacteria and plants over billions of years. Without plants, we'd run out of oxygen eventually. This is why protecting forests and phytoplankton is crucial." },
+        { words: ["OXYGEN", "BREATHE"], expected: "respiration", explanation: "🫁 *We breathe oxygen to live!* Oxygen enters our lungs and passes into our blood, where it's carried to all our cells. Cells use oxygen to release energy from food in a process called cellular respiration. Without oxygen, humans can survive only about 3 minutes. The air we breathe is about 21% oxygen, 78% nitrogen, and 1% other gases." },
+        { words: ["OXYGEN", "FIRE"], expected: "combustion", explanation: "🔥 *Fire needs oxygen to burn!* Fire is a chemical reaction called combustion, where fuel reacts with oxygen to release heat and light. Without oxygen, fire cannot exist. This is why covering a fire with a blanket or sand can extinguish it - it cuts off the oxygen supply. Fire has shaped human civilization and ecosystems for millions of years." },
+        { words: ["OXYGEN", "WATER"], expected: "dissolved oxygen", explanation: "💧 *Fish breathe oxygen dissolved in water!* Water contains dissolved oxygen that fish extract through their gills. Cold water holds more oxygen than warm water, which is why warm water can suffocate fish. Pollution and algal blooms can deplete oxygen, creating 'dead zones' where fish cannot survive. Maintaining dissolved oxygen levels is crucial for aquatic life." },
+        
+        // HABITAT connections (4)
+        { words: ["HABITAT", "DESTRUCTION"], expected: "habitat loss", explanation: "⚠️ *Habitat loss is the top threat to species!* Main causes: agriculture (clearing forests for crops or cattle), urbanization (building cities), logging, mining, and infrastructure (roads, dams). About half of Earth's habitable land is now used for agriculture. Habitat loss fragments remaining habitat, isolating populations. Protected areas help, but many species need more space." },
+        { words: ["HABITAT", "RESTORATION"], expected: "habitat recovery", explanation: "🌱 *Restoration brings habitats back!* It can mean planting native trees, removing dams to restore rivers, reintroducing species, or removing invasive plants. The Bonn Challenge aims to restore 350 million hectares of forest by 2030. Restoration creates jobs, stores carbon, and benefits wildlife. But preventing destruction is cheaper and more effective than restoring later." },
+        { words: ["HABITAT", "CORRIDOR"], expected: "wildlife pathway", explanation: "🦊 *Wildlife corridors reconnect fragmented habitats!* Roads, farms, and cities can isolate animal populations, preventing breeding and access to food. Corridors - strips of protected land - allow animals to move safely between habitat patches. The Yellowstone to Yukon initiative aims to create continuous habitat from Wyoming to Canada. Corridors are essential for species that migrate or need large ranges." },
+        { words: ["HABITAT", "FRAGMENTATION"], expected: "habitat breaking", explanation: "🔪 *Habitat fragmentation breaks ecosystems into pieces!* Roads, farms, and development cut natural areas into smaller, isolated patches. Fragmentation reduces biodiversity because small patches support fewer species. Edge effects - changes in light, temperature, wind at fragment edges - alter conditions. Fragmented populations are more vulnerable to extinction from random events like fires or disease." },
+        
+        // BIODIVERSITY connections (4)
+        { words: ["BIODIVERSITY", "LOSS"], expected: "species decline", explanation: "📉 *Biodiversity loss threatens ecosystem function!* The current extinction rate is 100-1,000 times higher than the natural background rate - scientists call this the sixth mass extinction. Unlike past extinctions caused by asteroids or volcanoes, this one is caused by humans. Habitat destruction, pollution, overhunting, and climate change are driving thousands of species toward extinction." },
+        { words: ["BIODIVERSITY", "FOREST"], expected: "forest diversity", explanation: "🌲 *Forests harbor incredible biodiversity!* A single hectare of tropical rainforest can contain more tree species than all of North America. Forests provide habitat for countless insects, birds, mammals, fungi, and microorganisms. This diversity makes forests resilient - different species play different roles. Protecting forest biodiversity means protecting all these species, not just the trees." },
+        { words: ["BIODIVERSITY", "RAINFOREST"], expected: "tropical diversity", explanation: "🌴 *Rainforests are biodiversity hotspots!* Though they cover only 6% of land surface, they contain over half of all species. A single tree in the Amazon can host hundreds of insect species. Rainforests are being destroyed at alarming rates - an area the size of a football field every minute. Protecting rainforests is essential for preserving global biodiversity." },
+        { words: ["BIODIVERSITY", "PROTECTION"], expected: "diversity conservation", explanation: "🛡️ *Protecting biodiversity requires multiple approaches!* Protected areas like national parks safeguard habitats. Species-specific programs protect endangered animals like pandas and rhinos. International treaties like CITES regulate trade in endangered species. Captive breeding programs can save species from extinction. Community-based conservation involves local people in protecting biodiversity." },
+        
+        // PHOTOSYNTHESIS connections (4)
+        { words: ["PHOTOSYNTHESIS", "CHLOROPHYLL"], expected: "green pigment", explanation: "🌿 *Chlorophyll makes plants green!* This pigment absorbs red and blue light, reflecting green. It's located in chloroplasts, mostly in leaves. Chlorophyll molecules capture light energy and convert it to chemical energy. There are different types - chlorophyll a and b in plants, others in algae and bacteria. Without chlorophyll, photosynthesis couldn't happen." },
+        { words: ["PHOTOSYNTHESIS", "OXYGEN"], expected: "oxygen production", explanation: "🌿 *Photosynthesis produces the oxygen we breathe!* The chemical equation: 6CO2 + 6H2O + sunlight → C6H12O6 + 6O2. This means 6 molecules of carbon dioxide plus 6 molecules of water, with energy from sunlight, produces one molecule of glucose and 6 molecules of oxygen. An estimated 150 billion tons of organic matter are created through photosynthesis each year!" },
+        { words: ["PHOTOSYNTHESIS", "GLUCOSE"], expected: "plant sugar", explanation: "🍬 *Glucose is the sugar plants make!* Through photosynthesis, plants combine CO2 and water using sun energy to produce glucose and oxygen. Glucose provides energy for plant growth and is converted to other compounds - cellulose for structure, starch for storage, oils, proteins. All the food we eat ultimately comes from glucose produced by plants." },
+        { words: ["PHOTOSYNTHESIS", "CHLOROPLAST"], expected: "cell organelle", explanation: "🔬 *Chloroplasts are photosynthesis factories!* These organelles in plant cells contain chlorophyll and all machinery for photosynthesis. They have their own DNA (evidence they were once independent bacteria). A square millimeter of leaf can contain 500,000 chloroplasts. They're dynamic - can move within cells to optimize light capture." },
+        
+        // DECOMPOSITION connections (4)
+        { words: ["DECOMPOSITION", "FUNGI"], expected: "fungal breakdown", explanation: "🍄 *Fungi are master decomposers!* They secrete enzymes that break down tough materials like wood and leaves, then absorb nutrients. Mushrooms are just the fruiting bodies; most of the fungus is underground mycelium (network of threads). Mycelium can be enormous - one in Oregon covers 2,385 acres, possibly Earth's largest organism. Fungi also form partnerships with plant roots (mycorrhizae), helping them absorb nutrients." },
+        { words: ["DECOMPOSITION", "BACTERIA"], expected: "microbial breakdown", explanation: "🦠 *Bacteria are tiny but mighty decomposers!* A gram of soil can contain billions of bacteria from thousands of species. They break down everything from simple sugars to complex chemicals. Some specialize in particular materials - cellulose, chitin, even petroleum. Without bacterial decomposition, nutrients would stay locked in dead matter." },
+        { words: ["DECOMPOSITION", "ORGANIC"], expected: "matter breakdown", explanation: "🍂 *Decomposition breaks down organic matter!* When plants and animals die, decomposers like bacteria, fungi, worms, and insects break down their remains. This process releases essential nutrients - nitrogen, phosphorus, potassium, and others - back into the soil, where new plants can use them. Without decomposition, nutrients would be locked up in dead matter, and new life couldn't grow." },
+        { words: ["DECOMPOSITION", "NUTRIENTS"], expected: "nutrient release", explanation: "🔄 *Decomposition releases nutrients for new growth!* Decomposers break down complex organic compounds into simpler inorganic forms that plants can absorb. Nitrogen, phosphorus, potassium, and other essential elements are recycled through decomposition. This nutrient cycle has been running for millions of years, sustaining forests, farms, and all land-based ecosystems." },
+        
+        // ENDANGERED connections (4)
+        { words: ["ENDANGERED", "SPECIES"], expected: "conservation urgency", explanation: "🐼 *37,000+ species are threatened with extinction!* That's 28% of all assessed species. The main cause is habitat loss. Climate change is making this worse by altering habitats faster than species can adapt. The International Union for Conservation of Nature (IUCN) Red List tracks threatened species. Some famous examples include: pandas (1,800 left), tigers (3,900), black rhinos (5,000)." },
+        { words: ["ENDANGERED", "HABITAT"], expected: "habitat threat", explanation: "🏡 *Habitat loss is the main cause of endangerment!* When we cut down forests, drain wetlands, or convert wild areas to farmland or cities, animals lose their homes. Habitat fragmentation isolates populations, making them more vulnerable. Protecting and restoring habitat is the most effective way to save endangered species." },
+        { words: ["ENDANGERED", "EXTINCTION"], expected: "extinction risk", explanation: "⚠️ *Endangered species are at risk of extinction!* The International Union for Conservation of Nature (IUCN) categories: Least Concern, Near Threatened, Vulnerable, Endangered, Critically Endangered, Extinct in the Wild, Extinct. Species classified as Endangered have a very high risk of extinction in the wild. Critically Endangered species face an extremely high risk." },
+        { words: ["ENDANGERED", "PROTECTION"], expected: "species protection", explanation: "🛡️ *Protecting endangered species requires action!* The Endangered Species Act in the US has saved 99% of listed species from extinction. International treaties like CITES regulate trade in endangered species. Captive breeding programs can boost populations. Protected areas safeguard habitat. Community involvement is crucial - local people must benefit from conservation." },
+        
+        // DEFORESTATION connections (4)
+        { words: ["DEFORESTATION", "AMAZON"], expected: "Amazon loss", explanation: "🌳 *Amazon deforestation is a global concern!* The Amazon, Earth's largest rainforest, has lost about 17% of its forest cover. Causes: cattle ranching, soy farming, logging, mining. Deforestation threatens biodiversity, indigenous peoples, and climate (Amazon stores massive carbon). The dry season is lengthening, pushing forest toward savanna - a tipping point that could be irreversible." },
+        { words: ["DEFORESTATION", "FIRE"], expected: "forest fire", explanation: "🔥 *Fire often follows deforestation!* Logging and clearing create dry, flammable conditions. Farmers use fire to clear land, which can escape into remaining forest. Climate change makes fires worse - hotter, drier conditions. Amazon fires in 2019 drew global attention. Fires release stored carbon, create air pollution, and destroy wildlife unable to escape." },
+        { words: ["DEFORESTATION", "CLIMATE"], expected: "climate impact", explanation: "🌡️ *Deforestation contributes to climate change!* Forests store massive amounts of carbon. When trees are cut and burned, that carbon is released into the atmosphere. Deforestation accounts for about 10% of global carbon emissions. Forests also affect local and regional climate by influencing rainfall patterns. Protecting forests is essential for climate stability." },
+        { words: ["DEFORESTATION", "LOGGING"], expected: "tree cutting", explanation: "🪓 *Logging can be sustainable or destructive!* Unsustainable logging - clear-cutting forests without replanting - causes deforestation and habitat loss. Sustainable forestry harvests trees selectively, maintains forest structure, and ensures regrowth. Certification programs like Forest Stewardship Council help consumers choose sustainably sourced wood products." },
+        
+        // MICROPLASTIC connections (4)
+        { words: ["MICROPLASTIC", "FISH"], expected: "fish ingestion", explanation: "🐟 *Fish ingest microplastics, entering the human food chain!* Microplastics are tiny particles smaller than 5mm that fish mistake for food. These particles can block digestive tracts, cause internal injuries, and leach toxic chemicals. Seafood consumers may ingest thousands of microplastic particles yearly. The health effects of ingesting microplastics are still being studied." },
+        { words: ["MICROPLASTIC", "HUMAN"], expected: "human exposure", explanation: "🧑 *Microplastics have been found in humans!* Studies detected microplastics in human blood, lungs, and placentas. We ingest them through food (especially seafood), water (including bottled), and even air. Health effects are still unknown but concerning - plastics can carry toxic additives and pathogens. This shows how pervasive plastic pollution has become." },
+        { words: ["MICROPLASTIC", "BLOOD"], expected: "human contamination", explanation: "🩸 *Microplastics in blood raise alarms!* A 2022 study found plastic particles in 80% of people tested. Particles can travel throughout body, potentially accumulating in organs. Effects unknown but microplastics can cause inflammation, oxidative stress, and carry toxic chemicals. This discovery highlights urgent need to reduce plastic pollution." },
+        { words: ["MICROPLASTIC", "BEACH"], expected: "beach pollution", explanation: "🏖️ *Microplastics pollute beaches worldwide!* They come from larger plastics breaking down, nurdles (plastic pellets), and microbeads from cosmetics. Beach cleanups find millions of tiny plastic pieces. These particles are ingested by beach organisms like crabs and shorebirds, entering coastal food webs. Some beaches have more plastic particles than sand grains." },
+        
+        // CARBON FOOTPRINT connections (4)
+        { words: ["CARBON FOOTPRINT", "REDUCE"], expected: "footprint reduction", explanation: "📉 *Reducing your carbon footprint helps climate!* Simple steps: drive less, use public transit, bike, walk. Choose renewable energy. Eat less meat, especially beef. Waste less food. Buy less stuff, choose used items. Insulate your home. Use LED bulbs. Every action adds up. Calculate your footprint online to see where you can improve." },
+        { words: ["CARBON FOOTPRINT", "TRAVEL"], expected: "travel emissions", explanation: "✈️ *Travel is a major carbon source!* Air travel is especially carbon-intensive - a round-trip flight from New York to London emits about 1 ton CO2 per passenger, equal to 3 months of driving. Driving alone emits about 0.4 kg CO2 per mile. Public transit, biking, walking, and telecommuting reduce travel footprint. When you must fly, consider offsets." },
+        { words: ["CARBON FOOTPRINT", "FOOD"], expected: "food emissions", explanation: "🍔 *Food production accounts for 25% of global emissions!* Meat, especially beef, has highest footprint - cattle produce methane and require lots of land and feed. Plant foods have much lower footprints. Food waste also matters - wasted food emissions equivalent to those of a country. Eating lower on food chain, wasting less, and buying local/seasonal reduce food footprint." },
+        { words: ["CARBON FOOTPRINT", "CALCULATOR"], expected: "footprint measurement", explanation: "🧮 *Carbon footprint calculators help measure impact!* Many online tools estimate your footprint based on home energy, transportation, food, and shopping. They show which areas have biggest impact and suggest reductions. Some also calculate offsets. Using a calculator helps track progress and motivates change." },
+        
+        // ZERO WASTE connections (4)
+        { words: ["ZERO WASTE", "LIFESTYLE"], expected: "waste-free living", explanation: "🏠 *Zero waste lifestyle aims to send nothing to landfill!* Practitioners carry reusable bags, bottles, containers; buy in bulk; avoid packaging; compost; repair items; buy secondhand. The 'Zero Waste Home' movement started by Bea Johnson has inspired many. While perfection is hard, reducing waste significantly is achievable. Zero waste also saves money and simplifies life." },
+        { words: ["ZERO WASTE", "HOME"], expected: "zero waste household", explanation: "🏡 *Zero waste households produce very little trash!* They compost food scraps, recycle everything possible, avoid single-use items, buy secondhand, and repair broken items. Some fit a year's trash in a single jar. This requires planning and commitment but is increasingly possible as more package-free stores open." },
+        { words: ["ZERO WASTE", "PLASTIC"], expected: "plastic-free", explanation: "🚫 *Zero waste means avoiding single-use plastic!* This includes plastic bags, bottles, straws, utensils, and packaging. Alternatives include reusable bags, bottles, metal straws, bamboo utensils, and buying from bulk bins. Many zero waste advocates also avoid plastic in clothing (polyester, nylon) and personal care products (microbeads)." },
+        { words: ["ZERO WASTE", "PACKAGING"], expected: "package-free", explanation: "📦 *Zero waste shopping avoids packaging!* This means bringing your own bags, jars, and containers to bulk stores, farmers markets, and some grocery stores. Buying in bulk reduces packaging waste. Some zero waste stores have no packaging at all - you bring your own containers and fill them with exactly what you need." },
+        
+        // MIGRATION connections (4)
+        { words: ["MIGRATION", "BIRD"], expected: "bird migration", explanation: "🕊️ *Birds navigate using sun, stars, and Earth's magnetic field!* The Arctic Tern flies from Greenland to Antarctica and back each year - a round trip of 50,000 miles! Birds use landmarks, the sun's position, stars at night, and even their sense of smell. They can detect Earth's magnetic field using special proteins in their eyes. Migration allows birds to take advantage of seasonal food abundance." },
+        { words: ["MIGRATION", "BUTTERFLY"], expected: "monarch migration", explanation: "🦋 *Monarch butterflies make incredible migrations!* Eastern monarchs travel up to 3,000 miles from Canada to Mexico each fall. They gather in oyamel fir forests, covering trees by millions. No single butterfly completes the round trip - it takes 3-4 generations. Western monarchs, once numbering millions, have declined drastically - only 2,000 counted in 2020." },
+        { words: ["MIGRATION", "WHALE"], expected: "whale migration", explanation: "🐋 *Whales migrate thousands of miles!* Humpback whales travel from cold feeding grounds (Alaska, Antarctica) to warm breeding grounds (Hawaii, Caribbean, Mexico). They fast during migration, living off blubber. Gray whales make longest migration of any mammal - 12,000 miles round trip. Whale watching supports conservation by giving economic value to live whales." },
+        { words: ["MIGRATION", "CLIMATE"], expected: "climate impact", explanation: "🌡️ *Climate change disrupts migration patterns!* Warming temperatures cause animals to migrate earlier or later, missing food availability. Some species can't adapt quickly enough. Birds arrive after insect peaks. Monarchs face changing conditions in Mexico. Protecting migration routes and reducing climate change are essential for migratory species." },
+        
+        // GLACIER connections (4)
+        { words: ["GLACIER", "MELT"], expected: "ice melting", explanation: "❄️ *Glaciers are melting worldwide!* Since 1961, glaciers have lost over 9 trillion tons of ice. Glaciers in Alps could lose 90% by 2100. Glacier National Park (Montana) has lost 80% of its glaciers since 1850. Melting accelerates because darker rock exposed absorbs more heat. Glacier melt threatens water supplies for billions who depend on glacial runoff." },
+        { words: ["GLACIER", "SEA"], expected: "sea level rise", explanation: "🌊 *Glacier melt raises sea level!* Greenland and Antarctic ice sheets hold enough water to raise sea level 200+ feet. Greenland is losing about 280 billion tons of ice yearly, Antarctica about 150 billion. Combined with thermal expansion (water expands as it warms), this drives sea level rise - about 8 inches since 1880, accelerating. Coastal cities face increasing flooding." },
+        { words: ["GLACIER", "ICE"], expected: "ice formation", explanation: "🏔️ *Glaciers form over centuries!* Snow accumulates, compresses, and recrystallizes into ice. When ice gets thick enough, it begins to flow under its own weight - a glacier is born. Glaciers currently cover about 10% of land surface, mostly in Greenland and Antarctica. During ice ages, they covered 30% of land. Glacial ice contains a record of past climates." },
+        { words: ["GLACIER", "WATER"], expected: "freshwater storage", explanation: "💧 *Glaciers store most of Earth's freshwater!* About 69% of the world's freshwater is locked in glaciers and ice caps. If all glaciers melted, sea level would rise about 230 feet. Billions of people depend on glacial meltwater for drinking, irrigation, and hydropower. As glaciers shrink, water supplies become less reliable." },
+        
+        // GREENHOUSE connections (4)
+        { words: ["GREENHOUSE", "GAS"], expected: "greenhouse effect", explanation: "🏭 *Greenhouse gases trap heat like a blanket!* Water vapor, CO2, methane, and nitrous oxide are the main greenhouse gases. They allow sunlight in but trap some of the heat that would otherwise escape to space. This natural effect keeps Earth warm enough for life. But humans have dramatically increased these gases, causing too much warming." },
+        { words: ["GREENHOUSE", "EFFECT"], expected: "heat trapping", explanation: "🔥 *The greenhouse effect is natural, but we've enhanced it dangerously!* Without it, Earth's average temperature would be -18°C (0°F) instead of 15°C (59°F). But since the Industrial Revolution, CO2 levels have increased by nearly 50%. This extra trapped heat is causing global temperatures to rise faster than at any time in Earth's history." },
+        { words: ["GREENHOUSE", "WARMING"], expected: "global warming", explanation: "🌡️ *Greenhouse gas emissions cause global warming!* The more greenhouse gases we emit, the more heat gets trapped. This causes Earth's average temperature to rise. The warming is not uniform - land warms faster than oceans, and the Arctic is warming 3-4 times faster than the global average. This rapid warming disrupts weather patterns and ecosystems." },
+        { words: ["GREENHOUSE", "NATURAL"], expected: "natural effect", explanation: "🌿 *The natural greenhouse effect is essential for life!* Without it, Earth would be a frozen planet uninhabitable for most life. The natural level of greenhouse gases keeps our planet at a comfortable average temperature. The problem is not the greenhouse effect itself, but the rapid increase caused by human activities." },
+        
+        // RENEWABLE connections (4)
+        { words: ["RENEWABLE", "SOLAR"], expected: "solar power", explanation: "☀️ *Solar power is a renewable energy source!* Solar panels convert sunlight directly into electricity. The energy from sunlight is essentially limitless - more energy hits Earth in one hour than humans use in a year. Solar is now the cheapest form of electricity in history in many places. Rooftop solar allows homes to generate their own power." },
+        { words: ["RENEWABLE", "WIND"], expected: "wind power", explanation: "💨 *Wind power is a renewable energy source!* Wind turbines capture kinetic energy from moving air and convert it to electricity. Modern wind turbines are highly efficient and can generate enough power for hundreds of homes. Offshore wind farms are especially effective because winds over the ocean are stronger and more consistent." },
+        { words: ["RENEWABLE", "HYDRO"], expected: "hydro power", explanation: "💧 *Hydropower is a renewable energy source!* Flowing water spins turbines connected to generators. Hydroelectric dams provide about 16% of the world's electricity. Run-of-river systems have less environmental impact than large dams. Pumped storage acts like a giant battery - water is pumped uphill when electricity is cheap, then released to generate when needed." },
+        { words: ["RENEWABLE", "GEOTHERMAL"], expected: "earth heat", explanation: "🌋 *Geothermal energy taps Earth's internal heat!* Hot water or steam from underground drives turbines to generate electricity. It's available 24/7, with a small land footprint. Iceland gets 25% of its electricity from geothermal. The US is the world's largest geothermal producer, mostly in California and Nevada. Enhanced geothermal systems could expand potential sites." }
+    ];
+
+    // Count connections to verify
+    console.log("Total connections in database:", connectionDatabase.length);
+
+    const actionItems = [
+        { title: "🌱 Plant a Tree", link: "https://www.arborday.org/trees/planting/" },
+        { title: "🌊 Join Beach Cleanup", link: "https://oceanconservancy.org/trash-free-seas/" },
+        { title: "🚮 Start Composting", link: "https://www.epa.gov/recycle/composting-home" },
+        { title: "💡 Switch to LED", link: "https://www.energy.gov/energysaver/led-lighting" },
+        { title: "♻️ Learn to Recycle", link: "https://www.epa.gov/recycle" },
+        { title: "🌍 Climate Action", link: "https://www.un.org/en/climatechange/what-is-climate-change" },
+        { title: "🐝 Protect Pollinators", link: "https://www.fs.usda.gov/managing-land/wildflowers/pollinators" },
+        { title: "🌲 Support Forests", link: "https://www.worldwildlife.org/habitats/forests" }
+    ];
+
+    // Game state
+    let currentDifficulty = 'normal';
+    let totalRounds = 10;
+    let currentRound = 0;
+    let roundWords = [];
+    let collectedWords = [];
+    let currentWord = '';
+    let currentQuestion = '';
+    let slots = [];
+    let strikes = 0;
+    let roundFinished = false;
+    let answerRevealed = false;
+    let score = 0;
+    let hintsRemaining = 3;
+    let selectedConnectionWords = [];
+    let connectionStrikes = 0;
+    let comments = [];
+    let feedbackType = 'question';
+    let currentDevice = 'mobile';
+
+    const panels = {
+        home: document.getElementById('homePanel'),
+        game: document.getElementById('gamePanel'),
+        connect: document.getElementById('connectPanel')
+    };
+    const frontPage = document.getElementById('frontPage');
+    const navBar = document.getElementById('navBar');
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const appContainer = document.getElementById('appContainer');
+
+    // ==================== DEVICE FUNCTIONS ====================
+    window.setDevice = function(device) {
+        currentDevice = device;
+        document.querySelectorAll('.device-option').forEach(opt => opt.classList.remove('selected'));
+        document.getElementById(`device${device.charAt(0).toUpperCase() + device.slice(1)}`).classList.add('selected');
+        appContainer.classList.remove('device-mobile', 'device-tablet', 'device-laptop');
+        appContainer.classList.add(`device-${device}`);
+    };
+
+    function detectDevice() {
+        const width = window.innerWidth;
+        if (width <= 480) setDevice('mobile');
+        else if (width <= 768) setDevice('tablet');
+        else setDevice('laptop');
+    }
+
+    window.startFromFront = function() {
+        frontPage.style.display = 'none';
+        navBar.style.display = 'flex';
+        showPanel('home');
+    };
+
+    window.showPanel = function(panelName) {
+        navBtns.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        Object.keys(panels).forEach(p => panels[p].classList.remove('active-panel'));
+        panels[panelName].classList.add('active-panel');
+        if (panelName === 'connect') showConnectionPhase();
+    };
+
+    window.selectDifficulty = function(diff) {
+        document.querySelectorAll('.diff-card').forEach(c => c.classList.remove('selected'));
+        event.target.classList.add('selected');
+        currentDifficulty = diff;
+        totalRounds = { easy:5, normal:10, hard:15, expert:20 }[diff];
+    };
+
+    // ==================== CONNECT ALL MODE ====================
+    window.startConnectAll = function() {
+        navBtns.forEach(btn => btn.classList.remove('active'));
+        navBtns[2].classList.add('active');
+        panels.home.classList.remove('active-panel');
+        panels.connect.classList.add('active-panel');
+        
+        // Collect ALL words
+        collectedWords = [...allWords];
+        
+        // Reset connection strikes (no strikes in connect all mode)
+        connectionStrikes = 0;
+        
+        // Show connection phase with all words
+        showConnectionPhase(true); // true = connect all mode
+    };
+
+    window.startGame = function() {
+        navBtns.forEach(btn => btn.classList.remove('active'));
+        navBtns[1].classList.add('active');
+        panels.home.classList.remove('active-panel');
+        panels.game.classList.add('active-panel');
+
+        let bank = wordBank[currentDifficulty];
+        let shuffled = [...bank].sort(() => 0.5 - Math.random());
+        roundWords = shuffled.slice(0, totalRounds);
+        
+        currentRound = 0;
+        collectedWords = [];
+        score = 0;
+        hintsRemaining = 3;
+        connectionStrikes = 0;
+        updateHintButton();
+        document.getElementById('hintDisplay').innerHTML = '';
+        loadRound(0);
+    };
+
+    function loadRound(index) {
+        if (index >= roundWords.length) {
+            navBtns.forEach(btn => btn.classList.remove('active'));
+            navBtns[2].classList.add('active');
+            panels.game.classList.remove('active-panel');
+            panels.connect.classList.add('active-panel');
+            showConnectionPhase();
+            return;
+        }
+        
+        currentRound = index;
+        document.getElementById('roundDisplay').innerText = `Round ${index+1}/${roundWords.length}`;
+        currentWord = roundWords[index].word;
+        currentQuestion = roundWords[index].question;
+        document.getElementById('questionText').innerHTML = currentQuestion;
+        
+        slots = new Array(currentWord.length).fill(null);
+        strikes = 0;
+        answerRevealed = false;
+        roundFinished = false;
+        updateStrikeUI();
+        renderSlots();
+        enableGameControls(true);
+        document.getElementById('checkBtn').disabled = false;
+        document.getElementById('nextWordBtn').disabled = true;
+        document.getElementById('gameFeedback').innerText = '🔤 Spell the word';
+        document.getElementById('hintDisplay').innerHTML = '';
+    }
+
+    function renderSlots() {
+        let html = '';
+        for (let i = 0; i < currentWord.length; i++) {
+            html += `<div class="slot ${slots[i] ? 'filled' : ''}">${slots[i] || ''}</div>`;
+        }
+        document.getElementById('slotContainer').innerHTML = html;
+    }
+
+    function updateStrikeUI() {
+        for (let i = 0; i < 3; i++) {
+            document.getElementById(`strike${i+1}`).className = i < strikes ? 'strike active' : 'strike';
+        }
+    }
+
+    function enableGameControls(enable) {
+        document.querySelectorAll('.key').forEach(k => {
+            k.classList.toggle('disabled', !enable);
+        });
+    }
+
+    window.useHint = function() {
+        if (hintsRemaining <= 0 || roundFinished || answerRevealed) return;
+        hintsRemaining--;
+        updateHintButton();
+        let hints = hintDatabase[currentWord] || [
+            `The word has ${currentWord.length} letters`,
+            `First letter: ${currentWord[0]}`,
+            `Last letter: ${currentWord[currentWord.length-1]}`
+        ];
+        let hintIndex = 3 - hintsRemaining - 1;
+        if (hintIndex < 0) hintIndex = 0;
+        if (hintIndex >= hints.length) hintIndex = hints.length - 1;
+        document.getElementById('hintDisplay').innerHTML = `💡 Hint ${3-hintsRemaining}/3: ${hints[hintIndex]}`;
+    };
+
+    function updateHintButton() {
+        document.getElementById('hintCount').innerText = hintsRemaining;
+        document.getElementById('hintBtn').classList.toggle('disabled', hintsRemaining <= 0);
+    }
+
+    window.handleLetter = function(letter) {
+        if (roundFinished || answerRevealed) return;
+        let firstEmpty = slots.findIndex(ch => ch === null);
+        if (firstEmpty === -1) return;
+        slots[firstEmpty] = letter;
+        renderSlots();
+    };
+
+    window.handleBackspace = function() {
+        if (roundFinished || answerRevealed) return;
+        for (let i = slots.length-1; i >= 0; i--) {
+            if (slots[i] !== null) {
+                slots[i] = null;
+                break;
+            }
+        }
+        renderSlots();
+    };
+
+    window.clearAll = function() {
+        if (roundFinished || answerRevealed) return;
+        slots.fill(null);
+        renderSlots();
+    };
+
+    window.checkAnswer = function() {
+        if (roundFinished || answerRevealed) return;
+        if (slots.includes(null)) {
+            document.getElementById('gameFeedback').innerText = '❌ Fill all letters';
+            return;
+        }
+        let allMatch = true;
+        for (let i = 0; i < currentWord.length; i++) {
+            if (slots[i] !== currentWord[i]) {
+                allMatch = false;
+                break;
+            }
+        }
+        if (allMatch) {
+            score++;
+            document.getElementById('gameFeedback').innerText = '✅ Correct! Word collected!';
+        } else {
+            strikes++;
+            updateStrikeUI();
+            if (strikes >= 3) {
+                slots = currentWord.split('');
+                answerRevealed = true;
+                renderSlots();
+                document.getElementById('gameFeedback').innerText = '🔓 Word revealed - still collected!';
+            } else {
+                document.getElementById('gameFeedback').innerText = `❌ Strike ${strikes}/3`;
+                return;
+            }
+        }
+        
+        if (!collectedWords.includes(currentWord)) {
+            collectedWords.push(currentWord);
+        }
+        updateScore();
+        roundFinished = true;
+        enableGameControls(false);
+        document.getElementById('checkBtn').disabled = true;
+        document.getElementById('nextWordBtn').disabled = false;
+    };
+
+    window.nextWord = function() {
+        loadRound(currentRound + 1);
+    };
+
+    function updateScore() {
+        document.getElementById('scoreDisplay').innerText = `⭐ ${score}`;
+    }
+
+    window.addComment = function() {
+        let input = document.getElementById('commentInput');
+        let text = input.value.trim();
+        if (text) {
+            comments.push({ user: "Player", text: text });
+            displayComments();
+            input.value = '';
+        }
+    };
+
+    function displayComments() {
+        let html = '';
+        comments.slice(-5).reverse().forEach(comment => {
+            html += `<div class="comment-item"><strong>${comment.user}:</strong> ${comment.text}</div>`;
+        });
+        document.getElementById('commentList').innerHTML = html;
+    }
+
+    function buildKeyboard() {
+        document.getElementById('row1').innerHTML = ['Q','W','E','R','T','Y','U','I','O','P']
+            .map(l => `<div class="key" onclick="handleLetter('${l}')">${l}</div>`).join('');
+        document.getElementById('row2').innerHTML = ['A','S','D','F','G','H','J','K','L']
+            .map(l => `<div class="key" onclick="handleLetter('${l}')">${l}</div>`).join('');
+        document.getElementById('row3').innerHTML = 
+            `<div class="key special" onclick="handleBackspace()">⌫</div>` +
+            ['Z','X','C','V','B','N','M'].map(l => `<div class="key" onclick="handleLetter('${l}')">${l}</div>`).join('') +
+            `<div class="key special" onclick="clearAll()">CLEAR</div>`;
+    }
+
+    function showConnectionPhase(connectAll = false) {
+        let content = document.getElementById('connectionContent');
+        if (collectedWords.length < 2) {
+            content.innerHTML = `<div style="text-align:center; padding:20px;">You need at least 2 words to make connections!</div>`;
+            return;
+        }
+        
+        let possible = connectionDatabase.filter(conn => 
+            conn.words.every(word => collectedWords.includes(word))
+        );
+        
+        let wordsHtml = collectedWords.map(w => 
+           `<button class="collected-word-btn" onclick="selectWord('${w}')">${w}</button>`
+        ).join('');
+        
+        let possibleAnswersHtml = '';
+        if (!connectAll && connectionStrikes >= 5 && possible.length > 0) {
+            possibleAnswersHtml = '<div class="possible-answers"><h3>🔓 All Possible Connections You Can Make:</h3>';
+            possible.forEach(conn => {
+                possibleAnswersHtml += `<div class="possible-combination">${conn.words.join(' + ')} = ${conn.expected}</div>`;
+            });
+            possibleAnswersHtml += '</div>';
+        } else if (!connectAll && connectionStrikes >= 5) {
+            possibleAnswersHtml = '<div class="possible-answers"><h3>🔓 No connections possible with your current words. Try different word combinations!</h3></div>';
+        } else if (connectAll) {
+            possibleAnswersHtml = '<div class="possible-answers" style="background:#e0f0e0;"><h3>🔗 ALL WORDS MODE - ' + possible.length + ' of 179 connections available! No strikes - keep exploring!</h3></div>';
+        }
+        
+        content.innerHTML = `
+            <div class="example-box">💡 You have ${possible.length} possible connections with your words</div>
+            ${possibleAnswersHtml}
+            <div class="collected-words">${wordsHtml}</div>
+            ${!connectAll ? `
+            <div class="connection-strike-row" id="connectionStrikeRow">
+                <span class="connection-strike" id="connStrike1">❌</span>
+                <span class="connection-strike" id="connStrike2">❌</span>
+                <span class="connection-strike" id="connStrike3">❌</span>
+                <span class="connection-strike" id="connStrike4">❌</span>
+                <span class="connection-strike" id="connStrike5">❌</span>
+            </div>
+            ` : ''}
+            <div style="margin:10px 0;text-align:center;">✨ Click words to connect</div>
+            <div id="connectionPreview" class="connection-preview"></div>
+            <div class="action-row">
+                <button class="action-btn" onclick="submitConnection()">✅ DISCOVER</button>
+                <button class="action-btn" onclick="clearConnection()">🔄 CLEAR</button>
+            </div>
+            <div id="discoveryCard" style="display:none;" class="discovery-card"></div>
+            <div class="feedback" id="connectionFeedback"></div>
+        `;
+        selectedConnectionWords = [];
+        if (!connectAll) {
+            updateConnectionStrikeUI();
+        }
+    }
+
+    function updateConnectionStrikeUI() {
+        for (let i = 0; i < 5; i++) {
+            let el = document.getElementById(`connStrike${i+1}`);
+            if (el) el.className = i < connectionStrikes ? 'connection-strike active' : 'connection-strike';
+        }
+    }
+
+    window.selectWord = function(word) {
+        selectedConnectionWords.push(word);
+        document.getElementById('connectionPreview').innerText = selectedConnectionWords.join(' + ');
+        event.target.classList.add('selected');
+    };
+
+    window.clearConnection = function() {
+        selectedConnectionWords = [];
+        document.getElementById('connectionPreview').innerHTML = '';
+        document.querySelectorAll('.collected-word-btn').forEach(btn => btn.classList.remove('selected'));
+        document.getElementById('discoveryCard').style.display = 'none';
+        document.getElementById('connectionFeedback').innerHTML = '';
+    };
+
+    window.submitConnection = function() {
+        if (selectedConnectionWords.length === 0) {
+            document.getElementById('connectionFeedback').innerText = '❌ Select words first';
+            return;
+        }
+        
+        let matched = connectionDatabase.find(conn => 
+            conn.words.every(word => selectedConnectionWords.includes(word))
+        );
+        
+        if (matched) {
+            let actionButtonsHtml = actionItems.map(item => 
+                `<a href="${item.link}" target="_blank" class="action-btn">${item.title}</a>`
+            ).join('');
+            
+            document.getElementById('discoveryCard').innerHTML = `
+                <h3 class="discovery-title">✨ You discovered: ${matched.expected}!</h3>
+                <div class="discovery-explanation">${matched.explanation}</div>
+                <a href="${matched.link}" target="_blank" class="discovery-link">📖 LEARN MORE</a>
+                <div class="action-buttons-section">
+                    <div class="action-buttons-title">🌱 TAKE ACTION:</div>
+                    ${actionButtonsHtml}
+                </div>
+            `;
+            document.getElementById('discoveryCard').style.display = 'block';
+            document.getElementById('connectionFeedback').innerHTML = '✅ Amazing discovery!';
+            connectionStrikes = 0;
+        } else {
+            connectionStrikes++;
+            updateConnectionStrikeUI();
+            if (connectionStrikes >= 5) {
+                showConnectionPhase();
+                document.getElementById('connectionFeedback').innerHTML = '🔓 5 strikes! All possible connections shown above.';
+            } else {
+                document.getElementById('connectionFeedback').innerHTML = `❌ Not a valid connection. Strike ${connectionStrikes}/5`;
+            }
+            document.getElementById('discoveryCard').style.display = 'none';
+        }
+    };
+
+    window.openSettings = function() {
+        document.getElementById('settingsModal').classList.add('active');
+    };
+    
+    window.closeSettings = function() {
+        document.getElementById('settingsModal').classList.remove('active');
+        document.getElementById('feedbackText').value = '';
+        document.getElementById('feedbackEmail').value = '';
+    };
+    
+    window.setFeedbackType = function(type) {
+        feedbackType = type;
+        document.querySelectorAll('.feedback-type-btn').forEach(btn => btn.classList.remove('selected'));
+        event.target.classList.add('selected');
+    };
+    
+    window.submitFeedback = function() {
+        let email = document.getElementById('feedbackEmail').value || 'anonymous@player.com';
+        let text = document.getElementById('feedbackText').value;
+        if (!text) {
+            alert('Please enter a message');
+            return;
+        }
+        let subject = encodeURIComponent(`ECO-GUARDIAN Feedback: ${feedbackType}`);
+        let body = encodeURIComponent(`From: ${email}\n\n${text}`);
+        window.location.href = `mailto:dinaradevelos@gmail.com?subject=${subject}&body=${body}`;
+        comments.push({ user: `📧 ${feedbackType}`, text: text.substring(0, 30) + (text.length > 30 ? '...' : '') });
+        displayComments();
+        closeSettings();
+    };
+    
+    window.changeColor = function(color) {
+        const body = document.getElementById('mainBody');
+        const colors = {
+            green: 'linear-gradient(145deg, #1d7a6b, #0e5f52)',
+            blue: 'linear-gradient(145deg, #1a5f8b, #0e3f5f)',
+            purple: 'linear-gradient(145deg, #6b4e7a, #4a3557)',
+            orange: 'linear-gradient(145deg, #b86b2c, #8e4f1f)',
+            teal: 'linear-gradient(145deg, #008080, #006666)',
+            coral: 'linear-gradient(145deg, #ff7f50, #e65c3a)',
+            lavender: 'linear-gradient(145deg, #967bb6, #7559a0)',
+            sage: 'linear-gradient(145deg, #9caf88, #7b8f6a)'
+        };
+        body.style.background = colors[color] || colors.green;
+        closeSettings();
+    };
+
+    document.addEventListener('keydown', (e) => {
+        if (!panels.game.classList.contains('active-panel') || roundFinished || answerRevealed) return;
+        if (e.key.length === 1 && /[a-zA-Z]/.test(e.key)) {
+            e.preventDefault();
+            handleLetter(e.key.toUpperCase());
+        } else if (e.key === 'Backspace') {
+            e.preventDefault();
+            handleBackspace();
+        }
+    });
+
+    // Initialize
+    buildKeyboard();
+    displayComments();
+    selectDifficulty('normal');
+    detectDevice();
+    
+    // Show connection count in console
+    console.log("Game initialized with", connectionDatabase.length, "connections");
+</script>
+</body>
+</html>
